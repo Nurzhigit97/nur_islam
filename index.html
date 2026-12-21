@@ -155,7 +155,7 @@ async function push(){
   saving=false;note();if(dirty&&cloud==='ok')push()}
 function note(){$('save').textContent=cloud==='ok'?'Жыйынтык аккаунтуңда сакталат: телефондон да улантсаң болот.':cloud==='wait'?'':fa&&!fa.user?'Жыйынтык азырынча ушул браузерде гана сакталып турат. Google менен кирсең, аккаунтуңда сакталат.':'Жыйынтык азырынча ушул браузерде гана сакталып турат.'}
 // Сайт claude.ai'дан тышкары ачылса: Google аркылуу каалоо боюнча кирүү, жыйынтык Firestore'до (nurislam/{uid})
-const FB={apiKey:'AIzaSyAz2UKRU5fPqgqwGGs1ixPl3e6Vc4p4W_k',authDomain:'nurzhigit-portfolio.firebaseapp.com',projectId:'nurzhigit-portfolio',appId:'1:312437537857:web:7adb81052262fca938dac0'},FV='https://www.gstatic.com/firebasejs/11.10.0/';
+const FB={apiKey:'AIzaSyA8xofBCkhi4G97rl5h5jnE-0NAlmsHeqk',authDomain:'nurislam-kg.firebaseapp.com',projectId:'nurislam-kg',appId:'1:417719641817:web:74504cf284da6d730c40c8'},FV='https://www.gstatic.com/firebasejs/11.10.0/';
 let fa=null,fbp=null;
 const fbLoad=()=>fbp||(fbp=Promise.all(['app','auth','firestore'].map(n=>import(FV+'firebase-'+n+'.js'))).then(([{initializeApp},A,F])=>{const app=initializeApp(FB);return{A,F,auth:A.getAuth(app),db:F.getFirestore(app)}}));
 async function fbConnect(){
@@ -171,7 +171,7 @@ async function fbConnect(){
       if(!u){cloud='local';acct();return note()}
       track('login');
       cloud='wait';acct();note();
-      try{const d=F.doc(db,'nurislam',u.uid),snap=await F.getDoc(d);
+      try{const d=F.doc(db,'progress',u.uid),snap=await F.getDoc(d);
         if(snap.exists())s=merge(s,JSON.parse(JSON.stringify(snap.data())));
         ref={set:x=>F.setDoc(d,x)};lastC=null;lastW=null;save();if(!ses)draw()
       }catch{cloud='err';note()}
@@ -179,7 +179,7 @@ async function fbConnect(){
   }catch{fa=null;cloud='local';acct();note()}}
 // Аноним статистика (портфолиодогудай): cookie жок, кокус id localStorage'да, аймак убакыт алкагынан гана.
 // Эсептелбейт: claude.ai ичи, ээсинин браузери (stat.html ачканда белгиленет), боттор, локалдык иштеп чыгуу (?analytics=debug).
-const AK='nurislam:',trk=(()=>{
+const GA='',AK='nurislam:',trk=(()=>{
   try{
     const q=new URLSearchParams(location.search);if(q.get('analytics')==='debug')sessionStorage.setItem(AK+'debug','1');
     const local=['localhost','127.0.0.1',''].includes(location.hostname)&&sessionStorage.getItem(AK+'debug')!=='1';
@@ -191,16 +191,16 @@ const AK='nurislam:',trk=(()=>{
 function track(type,extra={}){
   if(!trk)return;
   if((type==='tab'||type==='login')){const k=type+':'+(extra.target||'');if(trk.seen.has(k))return;trk.seen.add(k);try{sessionStorage.setItem(AK+'seen',JSON.stringify([...trk.seen]))}catch{}}
-  fbLoad().then(({F,db})=>F.addDoc(F.collection(db,'nurislamAnalytics'),{type,visitor:trk.visitor,session:trk.session,
+  fbLoad().then(({F,db})=>F.addDoc(F.collection(db,'analytics'),{type,visitor:trk.visitor,session:trk.session,
     ...Object.fromEntries(Object.entries(extra).filter(([,v])=>v!==undefined&&v!=='')),at:F.serverTimestamp()})).catch(()=>{})}
 function gtagInit(){
   if(!trk||window.gtag)return;window.dataLayer=window.dataLayer||[];
   const g=function(){dataLayer.push(arguments)};window.gtag=g;
   g('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-  g('js',new Date());g('config','G-7CTBN8MR13',{allow_google_signals:false,allow_ad_personalization_signals:false});
-  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id=G-7CTBN8MR13';document.head.append(sc)}
+  g('js',new Date());g('config',GA,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(sc)}
 if(trk){
-  gtagInit();
+  if(GA)gtagInit();
   if(trk.isNewS){const cut=(x,n)=>String(x??'').slice(0,n),c=matchMedia('(pointer: coarse)').matches;
     let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';if(ref===location.hostname)ref=''}catch{}
     track('pageview',{newVisitor:trk.isNewV,referrer:cut(ref,100),utm:cut(new URLSearchParams(location.search).get('utm_source'),60),

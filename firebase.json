@@ -1,10 +1,11 @@
 {
+  "firestore": { "rules": "firestore.rules" },
   "hosting": {
-    "site": "nurislam",
     "public": "public",
     "ignore": ["firebase.json", "**/.*"],
     "headers": [
-      {"source": "**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
+      {"source": "**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "/stat.html", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}
     ]
   }
 }

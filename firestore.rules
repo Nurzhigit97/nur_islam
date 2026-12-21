@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// nurislam-kg: Куран сөздөрү (https://nurislam-kg.web.app)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'shaidievn@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function optString(d, key, max) {
+      return !(key in d) || (d[key] is string && d[key].size() <= max);
+    }
+
+    // Окуу жыйынтыгы: ар бир колдонуучу өзүнүкүн гана окуйт жана жазат (Google менен кирсе).
+    match /progress/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['per', 'goal', 'set', 'reset', 'w', 'd', 'c', 'm', 'gone']);
+    }
+
+    // Аноним статистика: келгендер катуу форматтагы окуяларды гана кошот, ээси окуйт (stat.html).
+    function isValidEvent(d) {
+      return d.keys().hasOnly(['type', 'visitor', 'session', 'at', 'newVisitor', 'referrer', 'utm', 'device', 'tz', 'target', 'n'])
+        && d.type in ['pageview', 'tab', 'done', 'login']
+        && d.visitor is string && d.visitor.size() <= 64
+        && d.session is string && d.session.size() <= 64
+        && d.at == request.time
+        && (!('newVisitor' in d) || d.newVisitor is bool)
+        && (!('n' in d) || (d.n is int && d.n > 0 && d.n <= 1000))
+        && optString(d, 'referrer', 100) && optString(d, 'utm', 60) && optString(d, 'device', 10)
+        && optString(d, 'tz', 60) && optString(d, 'target', 40);
+    }
+    match /analytics/{id} {
+      allow create: if isValidEvent(request.resource.data);
+      allow read, delete: if isOwner();
+      allow update: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

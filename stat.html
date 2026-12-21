@@ -28,12 +28,12 @@ button[aria-pressed=true]{background:var(--bar);border-color:var(--bar);color:#f
 <body>
 <div class="in">
 <h1>Статистика сайта</h1>
-<p class="soft">nurislam.web.app · анонимно, без cookies. Видит только владелец.</p>
+<p class="soft">nurislam-kg.web.app · анонимно, без cookies. Видит только владелец.</p>
 <div id="app"><p class="soft">Загрузка…</p></div>
 </div>
 <script type="module">
 const FV='https://www.gstatic.com/firebasejs/11.10.0/';
-const FB={apiKey:'AIzaSyAz2UKRU5fPqgqwGGs1ixPl3e6Vc4p4W_k',authDomain:'nurzhigit-portfolio.firebaseapp.com',projectId:'nurzhigit-portfolio',appId:'1:312437537857:web:7adb81052262fca938dac0'};
+const FB={apiKey:'AIzaSyA8xofBCkhi4G97rl5h5jnE-0NAlmsHeqk',authDomain:'nurislam-kg.firebaseapp.com',projectId:'nurislam-kg',appId:'1:417719641817:web:74504cf284da6d730c40c8'};
 const[{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(FV+'firebase-'+n+'.js')));
 const app=initializeApp(FB),auth=A.getAuth(app),db=F.getFirestore(app);
 const $=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -79,7 +79,7 @@ function report(ev){
 async function load(){
   $.innerHTML=top()+'<p class="soft">Загрузка…</p>';
   const since=new Date();since.setHours(0,0,0,0);since.setDate(since.getDate()-(days-1));
-  try{const q=F.query(F.collection(db,'nurislamAnalytics'),F.where('at','>=',F.Timestamp.fromDate(since)),F.orderBy('at'),F.limit(50000));
+  try{const q=F.query(F.collection(db,'analytics'),F.where('at','>=',F.Timestamp.fromDate(since)),F.orderBy('at'),F.limit(50000));
     const ev=(await F.getDocs(q)).docs.map(d=>{const x=d.data();return{...x,at:x.at?.toDate?.()||new Date()}});
     $.innerHTML=top()+(ev.length?report(ev):'<p class="soft">За этот период посещений пока нет.</p>')}
   catch(e){$.innerHTML=top()+`<p class="err">${esc(e.code==='permission-denied'?'Нет доступа: войдите аккаунтом владельца.':e.message)}</p>`}}
