@@ -1,6 +1,8 @@
 # Куран сөздөрү
 
-**Сайт:** https://nurzhigit97.github.io/nur_islam/
+**Сайт:** https://quran-sozdor.web.app
+
+Косумча дарек: https://nurzhigit97.github.io/nur_islam/
 
 Куранды түшүнүү үчүн кыргыз тилиндеги окуу сайты:
 
