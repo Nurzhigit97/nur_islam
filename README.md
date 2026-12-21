@@ -1,6 +1,6 @@
 # Куран сөздөрү
 
-**Сайт:** https://quran-sozdor.web.app
+**Сайт:** https://nurislam.web.app
 
 Косумча дарек: https://nurzhigit97.github.io/nur_islam/
 

@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "site": "quran-sozdor",
+    "site": "nurislam",
     "public": "public",
     "ignore": ["firebase.json", "**/.*"],
     "headers": [
