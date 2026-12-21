@@ -62,6 +62,7 @@ input,select{font:inherit;min-height:46px;padding:8px 12px;border:1.5px solid va
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:150px}.week div{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;font-size:13px;color:var(--soft)}.week i{width:100%;background:var(--tile);min-height:2px;border-radius:3px 3px 0 0}
 footer{background:var(--deep);color:#d7ebeb;font-size:14px}footer p{margin:0}
 #save{font-size:14px;color:var(--soft)}
+.acct{grid-column:1/-1;margin:0;font-size:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:none}.acct:empty{display:none}.acct button{min-height:40px;padding:6px 16px;font-size:15px}.acct span{opacity:.85}
 .q{min-height:44px;padding:8px 14px;font-size:15px;flex:none}.q[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
 #unk .box{background:var(--wash);border-radius:6px;padding:18px;margin-top:22px}#unk h3,.card.l h2{font-size:24px}.ur{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.ur small{display:block;color:var(--soft);font-size:14px}
 .lev{margin-top:34px}.lev>div:first-child{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;border-bottom:3px solid var(--tile);padding-bottom:8px}.lev h3{font-size:24px;margin:0}
@@ -85,7 +86,7 @@ footer{background:var(--deep);color:#d7ebeb;font-size:14px}footer p{margin:0}
 @media(max-width:560px){#list .hide{display:none}#list td.ar{font-size:25px;white-space:normal}.opts button{padding:8px}}
 </style></head><body>
 <header class="band"><div class="in"><div><h1>Куран сөздөрү</h1><div class="pct" id="pct">0%</div><p id="pctText">Куран текстиндеги сөздөрдүн ушунча бөлүгү сага тааныш.</p></div>
-<div><div id="wall" role="img" aria-label="700 сөздүн мозаикасы"></div><p style="margin:10px 0 0;font-size:14px">Ар бир жылдыз 10 сөз. Үйрөнгөн сайын мозаика толот.</p></div></div></header>
+<div><div id="wall" role="img" aria-label="700 сөздүн мозаикасы"></div><p style="margin:10px 0 0;font-size:14px">Ар бир жылдыз 10 сөз. Үйрөнгөн сайын мозаика толот.</p></div><p class="acct" id="acct"></p></div></header>
 <nav><div class="in"><a href="#bugun">Бүгүн</a><a href="#kurs">Арабча курс</a><a href="#tarikh">Тарых</a><a href="#maalym">Маалымдама</a><a href="#sozdor">Сөздөр</a><a href="#mucholor">Мүчөлөр</a><a href="#natyija">Жыйынтык</a><a href="#bulaktar">Булактар</a></div></nav>
 <main>
 <section class="band" id="v-load"><div class="in"><p id="loadMsg">Сөздөр жүктөлүүдө…</p></div></section>
@@ -152,9 +153,37 @@ async function push(){
   if(!ref||saving||!dirty)return;saving=true;dirty=false;
   try{await ref.set(JSON.parse(JSON.stringify(s)));cloud='ok'}catch{cloud='err';dirty=true}
   saving=false;note();if(dirty&&cloud==='ok')push()}
-function note(){$('save').textContent=cloud==='ok'?'Жыйынтык аккаунтуңда сакталат: телефондон да улантсаң болот.':cloud==='wait'?'':'Жыйынтык азырынча ушул браузерде гана сакталып турат.'}
+function note(){$('save').textContent=cloud==='ok'?'Жыйынтык аккаунтуңда сакталат: телефондон да улантсаң болот.':cloud==='wait'?'':fa&&!fa.user?'Жыйынтык азырынча ушул браузерде гана сакталып турат. Google менен кирсең, аккаунтуңда сакталат.':'Жыйынтык азырынча ушул браузерде гана сакталып турат.'}
+// Сайт claude.ai'дан тышкары ачылса: Google аркылуу каалоо боюнча кирүү, жыйынтык Firestore'до (nurislam/{uid})
+const FB={apiKey:'AIzaSyAz2UKRU5fPqgqwGGs1ixPl3e6Vc4p4W_k',authDomain:'nurzhigit-portfolio.firebaseapp.com',projectId:'nurzhigit-portfolio',appId:'1:312437537857:web:7adb81052262fca938dac0'},FV='https://www.gstatic.com/firebasejs/11.10.0/';
+let fa=null;
+async function fbConnect(){
+  cloud='local';note();
+  try{
+    const[{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(FV+'firebase-'+n+'.js')));
+    const app=initializeApp(FB),auth=A.getAuth(app),db=F.getFirestore(app),gp=()=>new A.GoogleAuthProvider();
+    fa={user:null,err:'',
+      login:()=>{fa.err='';A.signInWithPopup(auth,gp()).catch(e=>{if(e.code==='auth/popup-blocked')return A.signInWithRedirect(auth,gp());if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){fa.err='Кирүү болбоду ('+e.code+')';acct()}})},
+      logout:()=>A.signOut(auth)};
+    acct();note();
+    A.onAuthStateChanged(auth,async u=>{
+      fa.user=u;ref=null;
+      if(!u){cloud='local';acct();return note()}
+      cloud='wait';acct();note();
+      try{const d=F.doc(db,'nurislam',u.uid),snap=await F.getDoc(d);
+        if(snap.exists())s=merge(s,JSON.parse(JSON.stringify(snap.data())));
+        ref={set:x=>F.setDoc(d,x)};save();if(!ses)draw()
+      }catch{cloud='err';note()}
+      acct()});
+  }catch{fa=null;cloud='local';acct();note()}}
+function acct(){
+  const e=$('acct');if(!e)return;
+  if(!fa){e.innerHTML='';return}
+  e.innerHTML=fa.user?`<span>${esc(fa.user.email||fa.user.displayName||'Аккаунт')}: жыйынтык сакталып жатат</span><button data-out>Чыгуу</button>`
+    :`<button data-in>Google менен кирүү</button><span>Каалоо боюнча: жыйынтыкты ар кайсы түзмөктө улантуу үчүн.</span>`+(fa.err?`<span>${esc(fa.err)}</span>`:'')}
+$('acct').onclick=e=>{if(!fa)return;if(e.target.closest('[data-in]'))fa.login();else if(e.target.closest('[data-out]'))fa.logout()};
 async function connect(){
-  const c=window.claude;if(!c?.use){cloud='local';return note()}
+  const c=window.claude;if(!c?.use)return fbConnect();
   try{const[db,user]=await Promise.all([c.use('db'),c.use('user')]);const id=db&&user&&await user.id();
     if(!id){cloud='local';return note()}
     const r=db.doc('data/users/'+id+'/progress'),snap=await r.get();
