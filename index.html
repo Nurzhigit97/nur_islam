@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ky"><head><meta charset="utf-8">
+<title>Куран сөздөрү</title>
+<meta name="claude:search" content="Куран сөздөрүн кыргызча жаттоочу сайт: эң көп кездешкен 700 сөз, күнүнө тандалган сандагы жаңы сөз, тест жана аралыктуу кайталоо. Flashcard and spaced repetition trainer for Quranic Arabic vocabulary in Kyrgyz, similar to Anki, plus a 41-lesson step-by-step Arabic grammar course in five levels with tappable word-by-word verse analysis, quizzes and a question-mark button that collects unclear topics for relearning, with a turquoise star-tile mosaic that fills in as words are learned.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#08282d);--ink:light-dark(#0b2b30,#eaf6f5);--soft:light-dark(#4d676b,#a3c2c3);--tile:light-dark(#0d7480,#0b5f69);--deep:light-dark(#0a4f59,#062025);--line:light-dark(#cfe0e0,#1d4a50);--wash:light-dark(#e9f4f3,#0e363c);--red:light-dark(#b8283f,#f0788a);--btn:#b8283f;--ok:light-dark(#0d7480,#5cc9cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+header{background:var(--tile);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 12px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 14px}h3{font-size:18px;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
+header p{color:#e2f3f3}.pct{font-size:clamp(44px,7vw,76px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#wall{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;background:#073f47;padding:6px;border-radius:4px}
+#wall svg{display:block;width:100%;height:auto}
+nav{background:var(--deep);color:#fff;position:sticky;top:0;z-index:2}
+nav .in{display:flex;overflow-x:auto;padding:0 max(5vw,16px);max-width:calc(1080px + 10vw)}
+nav a{flex:none;color:#cfe8e8;text-decoration:none;padding:12px 14px;min-height:46px;border-bottom:3px solid transparent}
+nav a:first-child{margin-left:-14px}
+nav a[aria-current]{color:#fff;border-color:#ff9aa8;font-weight:600}
+button{font:inherit;cursor:pointer;min-height:46px;padding:10px 20px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+button.go{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}
+button:hover{filter:brightness(1.07)}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.today{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.jobs{display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.job b{font-size:38px;line-height:1;font-variant-numeric:tabular-nums}.job small,.soft{color:var(--soft);font-size:14px}
+.job span,.job small{display:block}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;padding:0;margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{padding:8px 16px}.pick button[aria-pressed=true]{background:var(--tile);border-color:var(--tile);color:#fff;font-weight:600}
+input,select{font:inherit;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#custom{width:84px}
+.plan{background:var(--wash);padding:16px 18px;border-radius:6px}.plan b{color:var(--red)}
+.ar{font-family:"Scheherazade New","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate}
+#study{background:var(--wash);min-height:72vh}
+#study .in{max-width:720px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;flex:1}.bar i{display:block;height:100%;background:var(--tile)}
+.card{background:var(--bg);border-radius:8px;padding:clamp(18px,4vw,36px);margin:16px 0;text-align:center;border:1px solid var(--line)}
+.card .big{font-size:clamp(64px,14vw,104px);line-height:1.5;margin:0;display:block}.tr{color:var(--soft);font-size:18px}
+.ky{font-size:clamp(22px,4vw,30px);font-weight:600;line-height:1.25;margin:10px auto}
+.aya{background:var(--wash);border-radius:6px;padding:14px 18px;margin-top:18px;text-align:start}
+.aya .ar{font-size:30px;line-height:1.9;display:block}.aya mark{background:none;color:var(--red);font-weight:700}
+.aya p{margin:6px 0}.aya a,.src a{color:var(--ok)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;color:var(--soft);font-size:14px;margin-top:10px}.meta .ar{font-size:20px;line-height:1.3}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.opts button{min-height:68px;text-align:center}.opts .ar{font-size:34px;line-height:1.4}
+.opts .yes{background:var(--tile);border-color:var(--tile);color:#fff}.opts .no{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.foot{justify-content:space-between}
+#list{width:100%;border-collapse:collapse}#list td,#list th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+#list th{font-size:14px;color:var(--soft)}#list td.ar{font-size:30px;line-height:1.4;direction:rtl;text-align:right;white-space:nowrap}
+#list button{min-height:44px;padding:6px 12px;font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 28px}.gr div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.gr .ar{font-size:30px;line-height:1.4;color:var(--red)}
+.cov{display:grid;gap:10px;margin:14px 0}.cov div{display:grid;grid-template-columns:84px minmax(0,1fr) 56px;gap:12px;align-items:center}.cov .bar{height:20px}.cov .bar i{background:var(--tile)}.cov .me i{background:var(--btn)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:150px}.week div{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;font-size:13px;color:var(--soft)}.week i{width:100%;background:var(--tile);min-height:2px;border-radius:3px 3px 0 0}
+footer{background:var(--deep);color:#d7ebeb;font-size:14px}footer p{margin:0}
+#save{font-size:14px;color:var(--soft)}
+.q{min-height:44px;padding:8px 14px;font-size:15px;flex:none}.q[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:600}.ctop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+#unk .box{background:var(--wash);border-radius:6px;padding:18px;margin-top:22px}#unk h3,.card.l h2{font-size:24px}.ur{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.ur small{display:block;color:var(--soft);font-size:14px}
+.lev{margin-top:34px}.lev>div:first-child{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;border-bottom:3px solid var(--tile);padding-bottom:8px}.lev h3{font-size:24px;margin:0}
+.les{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.les>b{font-size:24px;color:var(--soft);font-variant-numeric:tabular-nums}.les.ok>b{color:var(--ok)}.les small{display:block;color:var(--soft);font-size:14px}
+.les.test{background:var(--wash);padding-inline:12px}
+.nm{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px;margin-top:8px}.nm div{border-bottom:1px solid var(--line);padding:14px 0}.nm .ar{display:block;font-size:34px;line-height:1.5;text-align:start;direction:rtl;text-align:left}.nm b,.nm small{display:block}.nm small{color:var(--soft);font-size:14px}.nm a,.hd a{color:var(--ok)}
+.hd{border-bottom:1px solid var(--line)}.hd summary{cursor:pointer;padding:14px 0;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:baseline;font-weight:600;list-style:none}.hd summary::-webkit-details-marker{display:none}.hd summary .num{color:var(--soft);font-size:20px}.hd>div{padding:0 0 18px 48px}.hd .ar{display:block;direction:rtl;text-align:right;line-height:1.9}.hd .key{font-size:30px;color:var(--red)}.hd .full{font-size:24px}.hd .in summary{display:block;font-weight:400;color:var(--ok);padding:8px 0}
+.fz{margin-top:26px}.fz ol{margin:8px 0;padding-inline-start:28px}.fz li{padding:5px 0}.fz h3{border-bottom:3px solid var(--tile);padding-bottom:6px}
+@media(max-width:560px){.hd>div{padding-left:0}}
+.dlg{margin:16px 0;display:grid;gap:8px}.dlg div{background:var(--wash);border-radius:6px;padding:10px 14px;margin-inline-end:28px}.dlg div:nth-child(even){margin-inline:28px 0}.dlg dt{font-size:14px;color:var(--soft)}.dlg dd{margin:0}
+.thk{border:2px solid var(--tile);border-radius:6px;margin:18px 0;padding:14px 16px}.thk summary{cursor:pointer;list-style:none;font-weight:600}.thk summary::-webkit-details-marker{display:none}.thk summary span{display:block;font-size:14px;font-weight:400;color:var(--soft)}.thk em{display:block;font-style:normal;color:var(--ok);margin-top:8px;text-decoration:underline}.thk[open] em{display:none}.thk:not([open])~*{display:none}.thk p{margin:10px 0 0}
+.pick.sub{margin-top:22px}.bh{font-size:20px;margin:22px 0 0}
+.era{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:26px 0 8px;border-bottom:1px solid var(--line)}.era h4{margin:0;font-size:20px}.era .num{color:var(--red);font-weight:600}
+.aya+p{margin-top:16px}.tale{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;justify-content:space-between;background:var(--wash);border-radius:6px;padding:18px;margin:12px 0}.tale>div{flex:1 1 300px}.tale h4{font-size:20px;margin:2px 0 4px}.tale p{margin:0}.epl{font-style:normal;margin-top:4px}.les .epb{margin-top:6px;min-height:0;padding:6px 12px;font-size:15px;text-align:start}.tale .lock{font-size:15px;font-weight:600}
+.card.l{text-align:start}.card.l h2{margin-bottom:12px}.in-ar{font-size:1.45em;line-height:1.5}.aya .in-ar{display:inline;font-size:1.45em;line-height:1.5}.rule{background:var(--tile);color:#fff;border-radius:6px;padding:12px 16px;margin:14px 0;font-weight:500;max-width:none}
+.gt{width:100%;border-collapse:collapse;margin:14px 0}.gt td,.gt th{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}.gt th{font-size:14px;color:var(--soft);font-weight:500}.gt .in-ar{font-size:26px;line-height:1.5}
+.ws{display:flex;flex-wrap:wrap;direction:rtl;gap:4px 6px;margin:4px 0}.ws button{font-family:"Scheherazade New","Noto Naskh Arabic",serif;font-size:30px;line-height:1.6;padding:0 8px;min-height:52px;border-color:transparent;background:none}.ws button.h{color:var(--red);font-weight:700}.ws button.s{border-color:var(--ok);background:var(--bg)}.ws button:disabled{color:inherit;cursor:default}.ws button.yes{background:var(--tile);color:#fff}.ws button.no{border-color:var(--red);color:var(--red)}
+.pz{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.pz div{display:grid;grid-template-columns:minmax(64px,auto) minmax(0,1fr);gap:14px;align-items:center}.pz .ar{font-size:26px;line-height:1.5;color:var(--red)}
+@media(max-width:560px){.les{grid-template-columns:32px minmax(0,1fr) auto;gap:4px 10px}.les button[data-l]{grid-column:2;grid-row:2;justify-self:start}.les .q{grid-column:3;grid-row:2}.ur{grid-template-columns:minmax(0,1fr)}.gt{font-size:15px}.gt .in-ar{font-size:23px}}
+@media(max-width:760px){header .in,.today,.two{grid-template-columns:minmax(0,1fr)}.job{grid-template-columns:52px minmax(0,1fr);}.job button{grid-column:1/-1}.job b{font-size:32px}}
+@media(max-width:560px){#list .hide{display:none}#list td.ar{font-size:25px;white-space:normal}.opts button{padding:8px}}
+</style></head><body>
+<header class="band"><div class="in"><div><h1>Куран сөздөрү</h1><div class="pct" id="pct">0%</div><p id="pctText">Куран текстиндеги сөздөрдүн ушунча бөлүгү сага тааныш.</p></div>
+<div><div id="wall" role="img" aria-label="700 сөздүн мозаикасы"></div><p style="margin:10px 0 0;font-size:14px">Ар бир жылдыз 10 сөз. Үйрөнгөн сайын мозаика толот.</p></div></div></header>
+<nav><div class="in"><a href="#bugun">Бүгүн</a><a href="#kurs">Арабча курс</a><a href="#tarikh">Тарых</a><a href="#maalym">Маалымдама</a><a href="#sozdor">Сөздөр</a><a href="#mucholor">Мүчөлөр</a><a href="#natyija">Жыйынтык</a><a href="#bulaktar">Булактар</a></div></nav>
+<main>
+<section class="band" id="v-load"><div class="in"><p id="loadMsg">Сөздөр жүктөлүүдө…</p></div></section>
+
+<section class="band" id="v-bugun" hidden><div class="in today"><div><h2>Бүгүнкү сабак</h2><div class="jobs">
+<div class="job"><b id="nRev">0</b><div><span>Кайталоо</span><small id="revNote"></small></div><button id="goRev">Кайталоо</button></div>
+<div class="job"><b id="nNew">0</b><div><span>Жаңы сөз</span><small id="newNote"></small></div><button id="goNew" class="go">Баштоо</button></div>
+<div class="job"><b id="nKurs">0</b><div><span>Арабча курс</span><small id="kursNote">41 сабак, беш деңгээл</small></div><button id="goKurs">Сабакты ачуу</button></div></div>
+<p class="soft" style="margin-top:14px">Адегенде сөздөр менен таанышасың, анан ар бирин эки жактуу тесттен өткөрөсүң: арабчадан кыргызчага жана тескерисинче.</p></div>
+<div><fieldset><legend>Күнүнө канча сөз?</legend><div class="pick" id="per"></div></fieldset>
+<fieldset><legend>Максат</legend><div class="pick" id="goal"></div></fieldset><div class="plan" id="plan"></div><p id="save" role="status"></p></div></div></section>
+
+<section class="band" id="study" hidden><div class="in"><div class="row"><div class="bar"><i id="sbar"></i></div><span class="num soft" id="scount"></span><button id="quit">Чыгуу</button></div><div id="stage" aria-live="polite"></div></div></section>
+
+<section class="band" id="v-kurs" hidden><div class="in"><h2>Арабча курс: тамгадан аятты талдоого чейин</h2><p>Ар бир сабакта эреже кадам-кадам түшүндүрүлөт, анан аяттардан машыгуу жана тест болот. 80% туура жооп берсең, сабак өттү деп эсептелет. Тартип менен жүр, бирок билгениңди өткөрүп жиберсең да болот. Ар бир сабактан кийин Курандан кыска окуя, ар бир деңгээлден кийин чоң тарых ачылат.</p><div id="unk"></div><div id="lv"></div></div></section>
+
+<section class="band" id="v-tarikh" hidden><div class="in"><h2>Ислам тарыхы</h2><p>Пайгамбардын ﷺ өмүрү жана үй-бүлөсү, Куранда аты аталган 25 пайгамбар, сахабалар, төрт халифа жана төрт имам. Ар биринин аягында квиз бар. Каалаганыңдан башта.</p><div class="pick" id="tg" role="group" aria-label="Бөлүм"></div><div id="ty"></div><p class="soft" style="margin-top:20px">Кашаадагы сандар: 2:31 Куран аяты, «Бухари 3» хадистин номери. «Сийра боюнча» деген жер тарых китептеринен, анын далили хадистей бекем эмес.</p></div></section>
+
+<section class="band" id="v-maalym" hidden><div class="in"><h2>Маалымдама</h2><div class="pick" id="mg" role="group" aria-label="Бөлүм"></div><input id="mq" type="search" placeholder="Издөө: кыргызча, арабча же номери" aria-label="Маалымдамадан издөө" style="width:100%;margin-top:14px"><div id="mn" class="soft" style="margin-top:14px"></div><div id="my"></div></div></section>
+
+<section class="band" id="v-sozdor" hidden><div class="in"><h2>Бардык 700 сөз</h2><div class="row" style="margin-bottom:14px"><input id="q" type="search" placeholder="Издөө: кыргызча, арабча, уңгу" aria-label="Издөө" style="flex:1 1 240px"><select id="flt" aria-label="Тандоо"><option value="">Баары</option><option value="known">Үйрөнгөндөр</option><option value="hard">Кыйын сөздөр</option><option value="new">Үйрөнө электер</option></select></div>
+<table id="list"><thead><tr><th class="hide">№</th><th style="text-align:right">Сөз</th><th>Мааниси</th><th class="hide">Куранда</th><th></th></tr></thead><tbody id="tb"></tbody></table><p style="margin-top:16px"><button id="more">Дагы көрсөтүү</button></p></div></section>
+
+<section class="band" id="v-mucholor" hidden><div class="in"><h2>Сөзгө жалганган мүчөлөр</h2><p>Арабчада байламта, предлог жана ат атооч сөзгө кошулуп жазылат: <span class="ar" style="font-size:24px">وَرَبُّكُمْ</span> = <b>жана</b> + Рабби + <b>силердин</b>. Ушул бөлүкчөлөрдү билсең, 700 сөздү аяттын ичинен оңой тааныйсың.</p><h3 style="margin-top:22px">Сөздүн башында</h3><div class="gr" id="g1"></div><h3 style="margin-top:28px">Сөздүн аягында</h3><div class="gr" id="g2"></div><h3 style="margin-top:28px">Азыркы-келер чактагы этиштин башында</h3><div class="gr" id="g3"></div></div></section>
+
+<section class="band" id="v-natyija" hidden><div class="in"><h2>Канча сөз канча пайыз берет</h2><div class="two"><div><div class="cov" id="cov"></div><p class="soft">Эсеп: Курандагы 77 429 сөздүн канчасы ушул тизмеге кирет. 90% үчүн 1 100гө жакын сөз керек.</p></div><div><h3>Акыркы 7 күн</h3><div class="week" id="week"></div><p id="stat" style="margin-top:14px"></p></div></div>
+<p class="plan" style="margin-top:22px">Сөздү таануу аяттын маанисин толук түшүнүү эмес. Аны үчүн грамматика, котормо жана тафсир керек. Бул сайт сөздүк корду гана берет.</p>
+<div class="row" style="margin-top:20px"><button id="reset">Баарын нөлдөн баштоо</button><span id="rs" hidden class="row"><span>Бардык жыйынтык өчөт, кайтаруу мүмкүн эмес.</span><button id="resetY" class="go">Ооба, өчүр</button><button id="resetN">Жок</button></span></div></div></section>
+
+<section class="band src" id="v-bulaktar" hidden><div class="in"><h2>Маалымат кайдан алынды</h2><div class="two"><div>
+<h3>Аяттардын кыргызча котормосу</h3><p>Шамсуддин Хакимов Абдулхалик, Rowwad котормо борборунун көзөмөлү астында. QuranEnc, 1.0.2 версия: <a href="https://quranenc.com/en/browse/kyrgyz_hakimov">quranenc.com</a>. Мисал аяттардын котормосу ошол жерден өзгөртүүсүз алынды.</p>
+<h3>Арабча текст</h3><p>Усманий жазуудагы текст: <a href="https://quran.com">Quran.com</a> жана төмөнкү корпус.</p>
+<h3>Жыштык жана уңгулар</h3><p>Quranic Arabic Corpus негизиндеги морфологиялык талдоо: <a href="https://corpus.quran.com">corpus.quran.com</a>, <a href="https://github.com/mustafa0x/quran-morphology">quran-morphology</a>.</p></div><div>
+<h3>Өзүнчө сөздөрдүн мааниси</h3><p><b>Бул жерде этият бол.</b> Куранды кыргызчага сөзмө-сөз которгон расмий булак табылган жок. Ошондуктан кыска маанилерди Claude Quran.com'дун англисче жана QuranWBW'нин орусча сөзмө-сөз котормолоруна таянып түздү, анан Хакимовдун котормосу менен компьютердик жол менен салыштырды. Аларды аалым текшерген эмес.</p>
+<p>Ар бир карточкада сөздүн аяты, расмий котормосу жана Quran.com'дун англисче мааниси бар: шектенсең, ошолорду кара. Дин маселесинде аалымга кайрыл.</p>
+<h3>Арабча курстун эрежелери</h3><p>Түшүндүрмөлөрдү Claude классикалык араб грамматикасынын (нахв жана сарф) жалпы эрежелери боюнча жазды, мугалим текшерген эмес. Курстагы ар бир мисал аяттын грамматикалык белгилери <a href="https://corpus.quran.com/documentation/grammar.jsp">Quranic Arabic Corpus</a> менен автоматтык түрдө салыштырылды. «Аяттан тап» машыгуулары да ошол корпустан түзүлдү.</p>
+<h3>Тарых бөлүмү</h3><p>Аяттар Хакимовдун котормосунда. Хадистердин номери <a href="https://sunnah.com">sunnah.com</a> колдонгон эсеп боюнча: Бухари, Муслим, Абу Давуд, Тирмизи. Claude ар бир номерди англисче текст менен салыштырып, кыскача кыргызча айтып берди: бул сөзмө-сөз котормо эмес, маектер да кыскартылган. «Сийра» деп белгиленгени Ибн Хишам сыяктуу тарых китептеринен белгилүү баян, ал номер менен текшерилген жок. Халифалардын жылдары жана төрт имамдын өмүрү да белгилүү тарыхый баяндардан, айрым майда кабарлары талаштуу. Аалым караган эмес.</p>
+<h3>Маалымдама бөлүмү</h3><p><b>40 парз:</b> Кыргызстан мусулмандарынын дин башкармалыгынын <a href="https://muftiyat.kg/kg/article/salttuu-islam/islamdagy-40-farz-emneler/">тизмеси</a>. <b>40 хадис:</b> имам Нававинин жыйнагы, 42 хадис. Арабчасы ачык хадис базасынан, кыргызчасын Claude которду, узундары кыскартылды. <b>99 ат:</b> Тирмизи 3507 тизмеси, маанилерин Claude кыскача жазды. Булардын эч бирин аалым текшерген эмес.</p>
+<h3>Окулушу</h3><p>Кирилл менен жазылган окулуш болжолдуу: ح, خ, ه тамгалары «х» болуп, ص, ث, س «с» болуп калган. Туура айтылышын аят шилтемеси аркылуу Quran.com'дон ук.</p></div></div></div></section>
+</main>
+<footer class="band"><div class="in"><p>Жеке үйрөнүү үчүн. Сөздөр Куранда кездешүү жыштыгы боюнча тизилген.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TOTAL=77429,GAP=[0,1,3,7,16,35,90],KEY='quran-sozdor-v1';
+const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return day(d)};
+// s.w[id]=[деңгээл, кийинки күн, өзгөргөн убакыт, катачылык саны]
+const blank=()=>({per:10,goal:700,set:0,reset:0,w:{},d:{},c:{},m:{}}); // s.m[сабак же сабак:кадам]=[1 түшүнүксүз | 0 түшүндүм, убакыт]; s.c[сабак]=[эң жакшы жыйынтык %, убакыт]
+let W=[],B={},s=blank(),view='bugun',shown=60,ses=null,ref=null,saving=false,dirty=false,cloud='wait';
+try{Object.assign(s,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+
+// Эки түзмөктүн жыйынтыгын бириктирүү: ар бир сөздүн акыркы өзгөрүүсү калат
+function merge(a,b){
+  const o={...((b.set||0)>(a.set||0)?b:a),reset:Math.max(a.reset||0,b.reset||0),w:{},d:{},gone:{}};
+  for(const x of[a,b])for(const k in x.gone||{})o.gone[k]=Math.max(o.gone[k]||0,x.gone[k]);
+  for(const x of[a,b]){for(const k in x.w||{}){const v=x.w[k];if(v[2]>o.reset&&v[2]>(o.gone[k]||0)&&(!o.w[k]||v[2]>o.w[k][2]))o.w[k]=v}
+    if((x.reset||0)>=o.reset)for(const k in x.d||{}){const v=x.d[k],p=o.d[k]||[0,0];o.d[k]=[Math.max(p[0],v[0]),Math.max(p[1],v[1])]}}
+  o.c={};for(const x of[a,b])for(const k in x.c||{}){const v=x.c[k];if(v[1]>o.reset&&(!o.c[k]||v[0]>o.c[k][0]))o.c[k]=v}
+  o.m={};for(const x of[a,b])for(const k in x.m||{}){const v=x.m[k];if(v[1]>o.reset&&(!o.m[k]||v[1]>o.m[k][1]))o.m[k]=v}
+  return o}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}dirty=true;push()}
+async function push(){
+  if(!ref||saving||!dirty)return;saving=true;dirty=false;
+  try{await ref.set(JSON.parse(JSON.stringify(s)));cloud='ok'}catch{cloud='err';dirty=true}
+  saving=false;note();if(dirty&&cloud==='ok')push()}
+function note(){$('save').textContent=cloud==='ok'?'Жыйынтык аккаунтуңда сакталат: телефондон да улантсаң болот.':cloud==='wait'?'':'Жыйынтык азырынча ушул браузерде гана сакталып турат.'}
+async function connect(){
+  const c=window.claude;if(!c?.use){cloud='local';return note()}
+  try{const[db,user]=await Promise.all([c.use('db'),c.use('user')]);const id=db&&user&&await user.id();
+    if(!id){cloud='local';return note()}
+    const r=db.doc('data/users/'+id+'/progress'),snap=await r.get();
+    if(!snap.exists&&snap.metadata?.fromCache)throw 0;
+    if(snap.exists)s=merge(s,JSON.parse(JSON.stringify(snap.data())));
+    ref=r;save();if(!ses)draw()
+  }catch{cloud='err';note()}}
+
+const known=w=>!!s.w[w.id],pool=()=>W.slice(0,s.goal),td=()=>s.d[day()]||(s.d[day()]=[0,0]);
+const due=()=>W.filter(w=>known(w)&&s.w[w.id][1]<=day()).sort((a,b)=>s.w[a.id][1]<s.w[b.id][1]?-1:1);
+const left=()=>Math.max(0,s.per-(s.d[day()]?.[0]||0)),fresh=()=>pool().filter(w=>!known(w));
+const pc=n=>(100*n/TOTAL).toFixed(1).replace('.',',').replace(',0','')+'%';
+const sum=a=>a.reduce((t,w)=>t+w.n,0);
+function mark(w,box,miss=0){const p=s.w[w.id];s.w[w.id]=[box,plus(GAP[box]),Date.now(),(p?.[3]||0)+miss]}
+
+const star=(f,bg)=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="${bg}" d="M0 0h40v40H0z"/><path fill="${f}" d="M20 2l5.3 5.3h7.4v7.4L38 20l-5.3 5.3v7.4h-7.4L20 38l-5.3-5.3H7.3v-7.4L2 20l5.3-5.3V7.3h7.4z"/><path fill="${bg}" d="M20 12l8 8-8 8-8-8z"/><circle cx="20" cy="20" r="3" fill="${f}"/></svg>`;
+function head(){
+  const k=W.filter(known);$('pct').textContent=pc(sum(k));
+  $('pctText').textContent=k.length?`Куран текстиндеги сөздөрдүн ушунча бөлүгү сага тааныш: ${k.length} сөз үйрөндүң.`:'Биринчи 10 сөз эле Куран текстинин '+pc(sum(W.slice(0,10)))+' түзөт. Ошолордон башта.';
+  $('wall').innerHTML=Array.from({length:70},(_,i)=>{const g=W.slice(i*10,i*10+10),n=g.filter(known).length;
+    return n===10?star(i%3?'#fff':'#ffb3bd','#b8283f'):n?star(`rgba(255,255,255,${.35+n*.06})`,'#1593a0'):star('#0d6570','#0a515b')}).join('')}
+function pick(el,a,cur,lab,fn){el.innerHTML=a.map(v=>`<button data-v="${v}" aria-pressed="${v===cur}">${lab(v)}</button>`).join('');
+  el.onclick=e=>{const b=e.target.closest('button');if(b)fn(+b.dataset.v)}}
+function setPer(v){s.per=Math.min(50,Math.max(1,Math.round(v)||10));s.set=Date.now();save();today()}
+function today(){
+  kursJob();
+  const r=due().length,f=fresh().length,n=Math.min(left(),f);
+  $('nRev').textContent=r;$('nNew').textContent=n;
+  $('revNote').textContent=r?'Унутуп калбаш үчүн ушундан башта.':'Бүгүн кайталай турган сөз жок.';
+  $('goRev').disabled=!r;$('goRev').hidden=!r;$('goRev').className=r?'go':'';
+  $('goNew').className=r?'':'go';$('goNew').hidden=!f;
+  $('goNew').textContent=n?'Баштоо':`Дагы ${Math.min(s.per,f)} сөз`;
+  $('newNote').textContent=!f?'Максаттагы бардык сөздөр бүттү!':n?'Жыштыгы боюнча кийинки сөздөр.':'Бүгүнкү жаңы сөздөр бүттү. Азаматсың!';
+  pick($('per'),[5,10,15,20],s.per,v=>v,setPer);
+  $('per').insertAdjacentHTML('beforeend',`<input id="custom" type="number" min="1" max="50" value="${s.per}" aria-label="Башка сан">`);
+  $('custom').onchange=e=>setPer(+e.target.value);
+  pick($('goal'),[500,600,700],s.goal,v=>v+' сөз',v=>{s.goal=v;s.set=Date.now();save();today()});
+  const dn=Math.ceil(f/s.per),e=new Date();e.setDate(e.getDate()+Math.max(0,dn-1));
+  const M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  $('plan').innerHTML=f?`Күнүнө ${s.per} сөздөн <b>${dn} күндө</b> бүтөсүң (${e.getFullYear()}-ж., ${e.getDate()}-${M[e.getMonth()]}). ${s.goal} сөз Куран текстинин <b>${pc(sum(pool()))}</b> түзөт.`:`Максатка жеттиң: ${s.goal} сөз, Куран текстинин <b>${pc(sum(pool()))}</b>.`;
+  note()}
+
+// ——— Сабак ———
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const stems=t=>(t.toLowerCase().match(/-[а-яёңөү]+|[а-яёңөү]{3,}/g)||[]).map(x=>x.slice(0,4));
+function options(w){const st=new Set(stems(w.ky)),i=W.indexOf(w),ok=x=>x!==w&&x.ar!==w.ar&&!stems(x.ky).some(t=>st.has(t));
+  let c=W.filter((x,j)=>ok(x)&&x.pos===w.pos&&Math.abs(i-j)<90);if(c.length<3)c=W.filter(ok);
+  return shuf([w,...shuf(c).slice(0,3)])}
+function start(kind,words){
+  if(!words.length)return;
+  const q=kind==='new'?[...words.map(w=>({t:'intro',w})),...shuf(words).map(w=>({t:'ak',w})),...shuf(words).map(w=>({t:'ka',w,last:1}))]
+    :shuf(words).map(w=>({t:s.w[w.id][0]>=3?'recall':Math.random()<.5?'ak':'ka',w,last:1}));
+  ses={kind,q,i:0,miss:new Set(),done:new Set(),n:words.length};
+  for(const x of document.querySelectorAll('main>section'))x.hidden=x.id!=='study';document.querySelector('header').hidden=true;step();scrollTo(0,0)}
+function ayah(w){const[a,b]=w.k.split(':');
+  return`<div class="aya"><span class="ar" lang="ar">${w.w.map((x,i)=>i===w.h?`<mark>${esc(x)}</mark>`:esc(x)).join(' ')}</span><p>${esc(w.t)}</p><span class="soft">Куран <a href="https://quran.com/${+a}/${+b}">${esc(w.k)}</a>, котормо: Ш. Хакимов</span></div>`}
+const POS={N:'ысым',V:'этиш',P:'бөлүкчө'};
+const info=w=>`<div class="ky">${esc(w.ky)}</div><div class="meta"><span>${POS[w.pos]}</span>${w.root?`<span>уңгусу <span class="ar">${esc([...w.root].join(' '))}</span></span>`:''}<span>Куранда ${w.n} жолу</span></div><div class="meta"><span>Аяттарда:</span>${w.f.map(f=>`<span class="ar">${esc(f[0])}</span>`).join('')}</div><div class="meta"><span>Quran.com: ${esc(w.en.join('; '))}</span></div>${ayah(w)}`;
+const word=w=>`<span class="ar big" lang="ar">${esc(w.ar)}</span><span class="tr">${esc(w.tr)}</span>`;
+function step(){
+  const z=ses,c=z.q[z.i];$('sbar').style.width=100*z.i/z.q.length+'%';$('scount').textContent=`${Math.min(z.i+1,z.q.length)} / ${z.q.length}`;
+  if(!c)return finish();
+  const w=c.w,S=$('stage');
+  if(c.t==='intro'){S.innerHTML=`<div class="card">${word(w)}${info(w)}</div><div class="row foot"><button data-a="know">Муну билем</button><span class="row">${z.i?'<button data-a="back">Артка</button>':''}<button class="go" data-a="next">Кийинки</button></span></div>`;return focus()}
+  if(c.t==='recall'){S.innerHTML=`<div class="card">${word(w)}<p class="soft" style="margin:14px auto 0">Маанисин эсте, анан текшер.</p></div><button class="go" data-a="show">Көрсөтүү</button>`;return focus()}
+  const o=options(w),ak=c.t==='ak';c.o=o;
+  S.innerHTML=`<div class="card">${ak?word(w):`<div class="ky" style="margin:24px auto">${esc(w.ky)}</div><span class="soft">Арабчасы кайсы?</span>`}<div class="opts">${o.map((x,i)=>`<button data-o="${i}">${ak?esc(x.ky):`<span class="ar" lang="ar">${esc(x.ar)}</span>`}</button>`).join('')}</div><div id="fb"></div></div>`}
+const focus=()=>document.querySelector('#stage .go')?.focus({preventScroll:true});
+function result(c,ok){
+  const w=c.w,z=ses;
+  if(!ok){z.miss.add(w.id);z.q.splice(Math.min(z.q.length,z.i+4),0,{...c,t:c.t==='recall'?'ak':c.t,o:null,ans:0})}
+  if(z.kind==='rev'){
+    if(!ok){mark(w,1,1);save()}
+    else if(!z.done.has(w.id)){z.done.add(w.id);if(!z.miss.has(w.id))mark(w,Math.min(6,s.w[w.id][0]+1));td()[1]++;save()}
+  }else if(ok&&c.last&&!z.done.has(w.id)){z.done.add(w.id);mark(w,1,z.miss.has(w.id)?1:0);td()[0]++;save()}}
+function answer(i){const z=ses,c=z?.q[z.i];if(!c?.o||c.ans)return;c.ans=1;
+  const ok=c.o[i]===c.w;document.querySelectorAll('.opts button').forEach((b,j)=>{b.disabled=true;if(c.o[j]===c.w)b.className='yes';else if(j===i)b.className='no'});
+  result(c,ok);
+  $('fb').innerHTML=`<p style="margin:16px auto 0;font-weight:600">${ok?'Туура!':'Туура эмес. Бул сөз дагы бир жолу чыгат.'}</p>${c.t==='ka'?`<span class="tr">${esc(c.w.tr)}</span>`:''}${ayah(c.w)}`;
+  $('stage').insertAdjacentHTML('beforeend','<button class="go" data-a="next">Улантуу</button>');focus();
+  $('stage').lastElementChild.scrollIntoView({block:'nearest'})}
+$('stage').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(ses?.kind==='kurs')return kclick(b);if(b.dataset.o)return answer(+b.dataset.o);
+  const z=ses,c=z?.q[z.i],a=b.dataset.a;
+  if(a==='home')return close();
+  if(a==='again')return start('new',fresh().slice(0,s.per));
+  if(!c)return;
+  if(a==='next'){z.i++;step();scrollTo(0,0)}
+  else if(a==='back'){z.i--;step()}
+  else if(a==='know'){mark(c.w,4);save();z.q=z.q.filter(x=>x.w!==c.w);z.n--;
+    const add=fresh().find(x=>!z.q.some(y=>y.w===x));
+    if(add){const k=z.q.findIndex(x=>x.t!=='intro');z.q.splice(k<0?z.q.length:k,0,{t:'intro',w:add});z.q.push({t:'ak',w:add},{t:'ka',w:add,last:1});z.n++}step()}
+  else if(a==='show'){$('stage').innerHTML=`<div class="card">${word(c.w)}${info(c.w)}</div><div class="row foot"><button data-a="bad">Унутуп калыптырмын</button><button class="go" data-a="good">Билдим</button></div>`;focus()}
+  else if(a==='good'||a==='bad'){result(c,a==='good');z.i++;step();scrollTo(0,0)}};
+function finish(){const z=ses;
+  $('scount').textContent='Бүттү';$('sbar').style.width='100%';
+  $('stage').innerHTML=`<div class="card"><h2>${z.kind==='new'?`${z.done.size} жаңы сөз үйрөндүң`:`${z.done.size} сөз кайталадың`}</h2><p style="margin:0 auto 8px">Азыр Куран текстиндеги сөздөрдүн ${pc(sum(W.filter(known)))} сага тааныш.</p><p style="margin:0 auto">${z.miss.size?'Ката кеткен сөздөр эртең кайра чыгат: '+W.filter(w=>z.miss.has(w.id)).map(w=>`<span class="ar" style="font-size:24px">${esc(w.ar)}</span> ${esc(w.ky.split(/[,;]/)[0])}`).join(' · '):'Бир да ката кетирген жоксуң.'}</p></div><div class="row foot"><button class="go" data-a="home">Башкы бет</button>${fresh().length?`<button data-a="again">Дагы ${Math.min(s.per,fresh().length)} сөз</button>`:''}</div>`}
+function close(){ses=null;document.querySelector('header').hidden=false;draw();scrollTo(0,0)}
+$('quit').onclick=close;
+$('goNew').onclick=()=>start('new',fresh().slice(0,left()||s.per));
+$('goRev').onclick=()=>start('rev',due().slice(0,40));
+addEventListener('keydown',e=>{if(ses&&/^[1-4]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey)ses.kind==='kurs'?document.querySelector(`[data-ko="${e.key-1}"]:not(:disabled)`)?.click():answer(+e.key-1)});
+
+// ——— Арабча курс ———
+let K=null,kerr=false;const VS={}; // аяттар: курс менен тарыхтыкы чогуу
+const LV=[['Beginner','Окуу, артикль, сөз түрлөрү, биринчи сүйлөм'],['Pre-Intermediate','Ат атооч, предлог, жөндөмө, изафат, сан'],['Intermediate','Уңгу, чактар, терс түр, буйрук, إِنَّ жана كَانَ'],['Upper-Intermediate','Этиш калыптары, туюк мамиле, татаал сүйлөм, толук талдоо'],['Advanced','Этиштин абалдары, толук таблицалар, хал, тамйиз, сандар, салыштыруу, эки сүрөнү талдоо']];
+const AR=/[\u0600-\u06FF](?:[\u0600-\u06FF\s]*[\u0600-\u06FF])?/g;
+const fmt=t=>esc(t).replace(AR,m=>`<span class="ar in-ar" lang="ar">${m}</span>`);
+const pass=id=>(s.c[id]?.[0]||0)>=80,ids=()=>K.lessons.map(l=>l.id),nextL=()=>K.lessons.find(l=>!pass(l.id));
+// Түшүнүксүз темалар: 'a5:1' бир кадам, 'a5' бүт сабак
+const isM=k=>!!s.m[k]?.[0],L1=k=>K.lessons.find(l=>l.id===k.split(':')[0]),stepOf=k=>k.includes(':')?L1(k)?.st[+k.split(':')[1]]:null;
+const marks=()=>K.lessons.flatMap(l=>[l.id,...l.st.map((_,i)=>l.id+':'+i)]).filter(isM);
+const setM=(k,v)=>{s.m[k]=[v?1:0,Date.now()];save()};
+const qb=k=>`<button class="q" data-m="${k}" aria-pressed="${isM(k)}">${isM(k)?'? Белгиленди':'? Түшүнбөдүм'}</button>`;
+const ur=(k,btn)=>{const l=L1(k),x=stepOf(k);return`<div class="ur"><div>${fmt(x?x.h:l.t)}<small>${ids().indexOf(l.id)+1}-сабак${x?': '+fmt(l.t):', толугу менен'}</small></div><span class="row">${btn}</span></div>`};
+function unclear(){const a=marks();
+  $('unk').innerHTML=`<div class="box"><div class="ctop"><h3>Түшүнүксүз темаларым${a.length?': '+a.length:''}</h3>${a.length>1?'<button class="go" data-rv="*">Баарын кайталоо</button>':''}</div>${a.length?a.map(k=>ur(k,`<button data-rv="${k}"${a.length===1?' class="go"':''}>Кайра үйрөнүү</button><button data-un="${k}">Түшүндүм</button>`)).join(''):'<p style="margin:0">Сабакта бир нерсе түшүнүксүз болсо, «? Түшүнбөдүм» баскычын бас. Ал тема ушул жерге чогулат, кийин кайра үйрөнөсүң.</p>'}</div>`}
+$('unk').onclick=e=>{const d=e.target.closest('button')?.dataset;if(d?.un){setM(d.un,0);levels()}else if(d?.rv)review(d.rv==='*'?marks():[d.rv])};
+function review(a){ // белгиленген кадамдар, анан ошол сабактардан машыгуу
+  const ls=K.lessons.filter(l=>a.some(k=>k.split(':')[0]===l.id)),seen=new Set(),items=[];
+  for(const l of ls)l.st.forEach((x,i)=>{if((a.includes(l.id)||a.includes(l.id+':'+i))&&!seen.has(l.id+i)){seen.add(l.id+i);items.push({t:'s',x,l:l.id,k:l.id+':'+i,h:l.t})}});
+  const n=Math.min(12,4+ls.length*2),d=drills(ls,n>>1);items.push(...d,...qs(ls,n-d.length));
+  ses={kind:'kurs',rv:a,items,i:0,ok:0,tot:items.filter(x=>x.t!=='s').length,title:'Кайталоо'};open1()}
+const open1=()=>{for(const x of document.querySelectorAll('main>section'))x.hidden=x.id!=='study';document.querySelector('header').hidden=true;kstep()};
+const score=id=>s.c[id]?`${s.c[id][0]}%`:'';
+function kursJob(){
+  if(!K)return;const n=nextL();$('nKurs').textContent=K.lessons.filter(l=>pass(l.id)).length;
+  $('kursNote').textContent=n?`${K.lessons.length} сабактан ушунчасы өттү. Кийинкиси: ${n.t}`:'Бардык сабактар өттү. Эми аяттарды өзүң талда!';
+  const um=marks().length;if(um)$('kursNote').textContent+=` · Түшүнүксүз тема: ${um}`;
+  $('goKurs').textContent=n?'Сабакты ачуу':'Курсту көрүү'}
+$('goKurs').onclick=()=>{const n=K&&nextL();n?lesson(n.id):location.hash='kurs'};
+const ep=id=>(K.eps||[]).find(x=>x.l===id);
+const epRow=id=>{const e=ep(id);return!e?'':pass(id)?`<button class="epb" data-l="m${id}">${s.c['m'+id]?'Окуя':'Жаңы окуя'}: ${fmt(e.t)}</button>`:`<small class="epl">Жабык окуя: ${fmt(e.t)}</small>`};
+const hook=(top,x,btn='')=>`<div class="tale"><div><span class="soft">${top}</span><h4>${fmt(x.t)}</h4><p>${fmt(x.g)}</p></div>${btn}</div>`;
+const story=n=>(K.stories||[]).find(h=>h.lv===n);
+function tale(n){const h=story(n),o=pass('x'+n);if(!h)return'';
+  return`<div class="tale${o?' open':''}"><div><span class="soft">${o?'Тарых ачылды':'Жабык тарых'}</span><h4>${fmt(h.t)}</h4><p>${fmt(h.g)}</p></div>${o?`<button data-l="h${n}"${s.c['h'+n]?'':' class="go"'}>${s.c['h'+n]?'Кайра окуу':'Тарыхты окуу'}</button>`:'<span class="soft lock">Деңгээл тестинен 80% алсаң ачылат</span>'}</div>`}
+function levels(){
+  if(!K){$('lv').textContent=kerr?'Курс жүктөлгөн жок. Баракты жаңылап көр.':'Курс жүктөлүүдө…';return}
+  unclear();const nx=nextL();let no=0;
+  $('lv').innerHTML=LV.map((v,i)=>{const a=K.lessons.filter(l=>l.lv===i+1),n=a.filter(l=>pass(l.id)).length,x='x'+(i+1);
+    return`<div class="lev"><div><h3>${v[0]}</h3><span class="soft">${fmt(v[1])}</span><b class="num" style="margin-inline-start:auto">${n} / ${a.length}</b></div>${a.map(l=>{no++;const go=l===nx;
+      return`<div class="les${pass(l.id)?' ok':''}"><b>${no}</b><div>${fmt(l.t)}<small>${fmt(l.g)}</small>${epRow(l.id)}</div><span class="num">${score(l.id)}</span><button class="q" data-m="${l.id}" aria-pressed="${marks().some(k=>k.split(':')[0]===l.id)}" aria-label="Түшүнүксүз деп белгилөө: ${esc(l.t)}" title="Түшүнүксүз деп белгилөө">?</button><button data-l="${l.id}"${go?' class="go"':''}>${pass(l.id)?'Кайталоо':go?'Улантуу':'Ачуу'}</button></div>`}).join('')}
+    <div class="les test${pass(x)?' ok':''}"><b>${pass(x)?'✓':'?'}</b><div>Деңгээл тести<small>Ушул деңгээлдин бардык темаларынан 15 суроо</small></div><span class="num">${score(x)}</span><button data-l="${x}">Тест тапшыруу</button></div>${tale(i+1)}</div>`}).join('')}
+$('lv').onclick=e=>{const m=e.target.closest('[data-m]');
+  if(m){const id=m.dataset.m,a=marks().filter(k=>k.split(':')[0]===id);a.length?a.forEach(k=>setM(k,0)):setM(id,1);levels();return document.querySelector(`#lv [data-m="${id}"]`)?.focus({preventScroll:true})}
+  const b=e.target.closest('[data-l]');if(b)lesson(b.dataset.l)};
+const rnd=(a,n)=>shuf(a).slice(0,n);
+function drills(ls,n){ // ар бир машыгуудан кезеги менен, аят кайталанбайт
+  const ps=shuf(ls.flatMap(l=>l.dr.map(d=>({l:l.id,p:d[0],v:shuf(d[1])})))),o=[],seen=new Set();
+  for(let r=0;o.length<n&&r<9;r++)for(const d of ps){if(o.length>=n)break;const v=d.v.find(x=>!seen.has(x[0]));if(v){seen.add(v[0]);o.push({t:'d',l:d.l,p:d.p,k:v[0],a:v[1]})}}return o}
+const qs=(ls,n)=>rnd(ls.flatMap(l=>l.q.map(q=>[...q,l.id])),n).map(q=>({t:'q',l:q[4],p:q[0],ok:q[1],o:shuf([q[1],...q[2].slice(0,3)]),e:q[3]}));
+function lesson(id){
+  if(id[0]==='t')return tlesson(id);
+  if(id[0]==='m'){const e=ep(id.slice(1));if(!e||!pass(e.l))return;
+    ses={kind:'kurs',id,ep:e,items:e.st.map(x=>({t:'s',x,h:'Сабактан кийинки окуя'})),i:0,ok:0,tot:0,title:e.t};open1();s.c[id]=[100,Date.now()];save();return}
+  if(id[0]==='h'){const h=story(+id[1]);if(!h||!pass('x'+id[1]))return;
+    ses={kind:'kurs',id,tale:h,items:h.st.map(x=>({t:'s',x})),i:0,ok:0,tot:0,title:h.t};return open1()}
+  const ex=id[0]==='x',ls=K.lessons.filter(l=>ex?l.lv===+id[1]:l.id===id),l=ls[0];
+  const items=ex?[...drills(ls,5),...qs(ls,10)]:[...l.st.map((x,i)=>({t:'s',x,l:id,k:id+':'+i})),...drills(ls,4),...qs(ls,id==='a1'?12:6)];
+  ses={kind:'kurs',id,ex,items,i:0,ok:0,tot:items.filter(x=>x.t!=='s').length,title:ex?LV[id[1]-1][0]+': тест':l.t};
+  open1()}
+const wbtn=(k,h,ask)=>`<div class="ws" lang="ar">${VS[k].w.map((w,i)=>`<button data-${ask?'ko':'kw'}="${i}"${h.includes(i)?' class="h"':''}>${esc(w)}</button>`).join('')}</div>`;
+const tail=k=>{const[a,b]=k.split(':');return`<p>${esc(VS[k].t)}</p><span class="soft">Куран <a href="https://quran.com/${+a}/${+b}">${esc(k)}</a>, котормо: Ш. Хакимов</span>`};
+const parse=(k,i)=>{const g=VS[k].g[i];return g[1].map(p=>`<div><span class="ar" lang="ar">${esc(p[0])}</span><span>${fmt(p[1])}</span></div>`).join('')+(g[0]?`<span class="soft">Сөздүн негизги мааниси: ${esc(g[0])}</span>`:'')};
+const tbl=b=>`<div class="scroll"><table class="gt"><thead><tr>${b[1].map(x=>`<th>${fmt(x)}</th>`).join('')}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map(x=>`<td>${fmt(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const block=b=>b[0]==='d'?`<dl class="dlg">${b[1].map(x=>`<div><dt>${fmt(x[0])}</dt><dd>${fmt(x[1])}</dd></div>`).join('')}</dl>`:b[0]==='a'?`<details class="thk"><summary><span>Токтоп ойлон</span>${fmt(b[1])}<em>Эмне болгонун көрүү</em></summary><p>${fmt(b[2])}</p></details>`:b[0]==='p'?`<p>${fmt(b[1])}</p>`:b[0]==='r'?`<p class="rule">${fmt(b[1])}</p>`:b[0]==='t'?tbl(b):`<div class="aya" data-k="${b[1]}">${wbtn(b[1],b[2])}${tail(b[1])}<p style="margin-top:10px">${fmt(b[3])}</p><div class="pz soft">Сөздү бас: бөлүктөрү жана талдоосу чыгат.</div></div>`;
+function kstep(){
+  const z=ses,c=z.items[z.i],n=z.items.length,S=$('stage');$('sbar').style.width=100*z.i/n+'%';$('scount').textContent=`${Math.min(z.i+1,n)} / ${n}`;scrollTo(0,0);
+  if(!c)return kend();
+  const back=z.i&&z.items[z.i-1].t==='s'&&c.t==='s'?'<button data-ka="back">Артка</button>':'<span></span>';
+  if(z.ep){const a=ids(),i=a.indexOf(z.ep.l),l=K.lessons[i],nx=K.lessons[i+1],last=!nx||nx.lv!==l.lv,h=story(l.lv),x='x'+l.lv;
+    S.innerHTML=`<div class="card l"><span class="soft">${fmt(c.h)}</span><h2>${fmt(c.x.h)}</h2>${c.x.b.map(block).join('')}</div>${last?(h?hook('Деңгээл тестинен кийин ачылат',h):''):hook('Кийинки сабактан кийин',ep(nx.id))}<div class="row foot"><button data-ka="home">Курска кайтуу</button>${last?`<button class="go" data-ka="lesson" data-id="${x}">Деңгээл тести</button>`:`<button class="go" data-ka="lesson" data-id="${nx.id}">Кийинки сабак</button>`}</div>`;
+    $('sbar').style.width='100%';return focus()}
+  if(c.t==='s')S.innerHTML=`<div class="card l"><div class="ctop"><span class="soft">${fmt(c.h||z.title)}${z.tar?.w?`<br>${fmt(z.tar.w)}`:''}</span>${c.k?qb(c.k):''}</div><h2>${fmt(c.x.h)}</h2>${c.x.b.map(block).join('')}</div><div class="row foot">${back}<button class="go" data-ka="next">${z.tale?(z.items[z.i+1]?'Андан ары':'Тарыхты аяктоо'):z.items[z.i+1]?.t==='s'?(z.tar?'Андан ары':'Кийинки кадам'):z.tar?'Квизге өтүү':'Машыгууга өтүү'}</button></div>`;
+  else if(c.t==='d')S.innerHTML=`<div class="card l"><div class="ctop"><span class="soft">Аяттан тап</span>${qb(c.l)}</div><h3 style="font-size:22px;margin:6px 0 12px">${fmt(c.p)}</h3><div class="aya">${wbtn(c.k,[],1)}<div id="fb"></div></div></div>`;
+  else S.innerHTML=`<div class="card l"><div class="ctop"><span class="soft">${fmt(z.tar?z.title:L1(c.l).t)}</span>${z.tar?'':qb(c.l)}</div><h3 style="font-size:22px;margin:6px 0 0">${fmt(c.p)}</h3><div class="opts">${c.o.map((x,i)=>`<button data-ko="${i}">${fmt(x)}</button>`).join('')}</div><div id="fb"></div></div>`;
+  if(c.t==='s')focus()}
+function kclick(b){const z=ses,c=z.items[z.i],d=b.dataset;
+  if(d.m){const v=!isM(d.m);setM(d.m,v);b.setAttribute('aria-pressed',v);b.textContent=v?'? Белгиленди':'? Түшүнбөдүм';return}
+  if(d.un){const v=isM(d.un);setM(d.un,!v);b.textContent=v?'Белги алынды. Кайтаруу':'Эми түшүндүм';return}
+  if(d.ka==='next'){const h=$('stage').querySelector('.thk:not([open])');if(h){h.open=true;h.scrollIntoView({block:'nearest'});return}z.i++;return kstep()}
+  if(d.ka==='back'){z.i--;return kstep()}
+  if(d.ka==='home')return close();
+  if(d.ka==='lesson')return lesson(d.id);
+  if(d.kw){const a=b.closest('.aya');a.querySelectorAll('.s').forEach(x=>x.classList.remove('s'));b.classList.add('s');const p=a.querySelector('.pz');p.className='pz';p.innerHTML=parse(a.dataset.k,+d.kw);return}
+  if(!d.ko||c.done)return;c.done=1;
+  const i=+d.ko,right=c.t==='d'?c.a:c.o.indexOf(c.ok),ok=i===right;
+  document.querySelectorAll('[data-ko]').forEach((x,j)=>{x.disabled=true;if(j===right)x.classList.add('yes');else if(j===i)x.classList.add('no')});
+  if(ok&&!c.re)z.ok++;
+  if(!ok)z.items.push({...c,re:1,done:0});
+  $('fb').innerHTML=`<p style="margin:14px 0 6px;font-weight:600">${ok?'Туура!':'Туура эмес. Бул суроо аягында дагы чыгат.'}</p>`+(c.t==='d'?`<div class="pz">${parse(c.k,right)}</div>${ok?'':`<div class="pz"><span class="soft">Сен тандаган сөз:</span>${parse(c.k,i)}</div>`}${tail(c.k)}`:c.e?`<p>${fmt(c.e)}</p>`:'');
+  $('stage').insertAdjacentHTML('beforeend','<button class="go" data-ka="next">Улантуу</button>');focus();$('stage').lastElementChild.scrollIntoView({block:'nearest'})}
+function kend(){
+  if(ses.tar)return tend();
+  if(ses.tale){const n=ses.tale.lv,nh=story(n+1),nl=K.lessons.find(l=>l.lv===n+1&&!pass(l.id));s.c['h'+n]=[100,Date.now()];save();$('scount').textContent='Бүттү';$('sbar').style.width='100%';
+    $('stage').innerHTML=`<div class="card l"><h2>${nh?'Кийинки тарых күтүп турат':'Бардык тарыхтар ачылды'}</h2>${nh?`<div class="tale"><div><span class="soft">${LV[n][0]} деңгээлинен кийин</span><h4>${fmt(nh.t)}</h4><p>${fmt(nh.g)}</p></div></div>`:'<p>Бүт курсту жана беш тарыхты аяктадың. Аллах илимиңди пайдалуу кылсын!</p>'}<p class="soft">Окуя Курандын аяттарына таянып, Ш. Хакимовдун котормосу боюнча кыскача айтылды. Кашаадагы сүрөнүн жана аяттын номери менен текшерсең болот.</p></div><div class="row foot"><button data-ka="home">Курска кайтуу</button>${nl?`<button class="go" data-ka="lesson" data-id="${nl.id}">${LV[n][0]}: улантуу</button>`:''}</div>`;return}
+  if(ses.rv){const z=ses;$('scount').textContent='Бүттү';$('sbar').style.width='100%';
+    $('stage').innerHTML=`<div class="card l"><h2>Эми түшүнүктүү болдубу?</h2><p>Машыгууда ${z.tot} суроонун ${z.ok} биринчи аракетте туура. Түшүнгөн темаңдын белгисин алып сал, калгандары тизмеде турат.</p>${z.rv.map(k=>ur(k,`<button data-un="${k}">${isM(k)?'Эми түшүндүм':'Белги алынды. Кайтаруу'}</button>`)).join('')}</div><button class="go" data-ka="home">Курска кайтуу</button>`;return}
+  const z=ses,p=Math.round(100*z.ok/z.tot),a=ids(),nx=z.ex?null:a[a.indexOf(z.id)+1];
+  if(!s.c[z.id]||p>=s.c[z.id][0]){s.c[z.id]=[p,Date.now()];save()}
+  $('scount').textContent='Бүттү';$('sbar').style.width='100%';
+  $('stage').innerHTML=`<div class="card"><div class="pct" style="color:var(--ok)">${p}%</div><h2 style="margin-top:12px">${p>=80?(z.ex?(story(+z.id[1])?'Жаңы тарых ачылды!':'Деңгээл тести өттү'):'Сабак өттү'):'Дагы бир аз машыгуу керек'}</h2><p style="margin:0 auto">Биринчи аракетте ${z.tot} суроонун ${z.ok} туура. ${p>=80?'':'80% үчүн сабакты кайра көрүп, тестти дагы бир жолу тапшыр.'}</p></div>${!z.ex&&ep(z.id)?hook(p>=80?'Окуя ачылды':'80% алсаң ачылат',ep(z.id),p>=80?`<button class="go" data-ka="lesson" data-id="m${z.id}">Окуяны окуу</button>`:''):''}<div class="row foot"><button data-ka="home">Чыгуу</button><span class="row"><button${p<80?' class="go"':''} data-ka="lesson" data-id="${z.id}">Кайра өтүү</button>${nx&&p>=80?`<button data-ka="lesson" data-id="${nx}">Кийинки сабак</button>`:''}${z.ex&&p>=80&&story(+z.id[1])?`<button class="go" data-ka="lesson" data-id="h${z.id[1]}">Тарыхты окуу</button>`:''}</span></div>`;focus()}
+fetch('course.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{K=x;Object.assign(VS,x.verses);if(!ses)draw()}).catch(()=>{kerr=true;if(!ses)draw()});
+
+// ——— Тарых: s.c['t…'] эң жакшы квиз жыйынтыгы ———
+let Y=null,yerr=false,tg='s',fs='w';
+const TG={s:['Пайгамбардын ﷺ өмүрү','Пил жылынан акыркы күнүнө чейин: жети бөлүк, отуз эки баян'],f:['Үй-бүлөсү','Аялдары, кыздары, уулдары, неберелери жана туугандары'],p:['25 пайгамбар','Куранда аты аталгандардын баары, Адамдан Мухаммадга ﷺ чейин'],c:['Сахабалар','Пайгамбардын ﷺ эң белгилүү он төрт шериги'],h:['Төрт халифа','Туура жолдогу халифалардын башкаруусу: Абу Бакр, Умар, Усман, Али'],i:['Төрт имам','Мазхабдардын негиздөөчүлөрү: Абу Ханифа, Малик, Шафии, Ахмад']};
+const TP=[['Жетим бала','570–610','Төрөлүшү, чөл, Амин'],['Меккеде: вахий жана кысым','610–620','Хирадан Миражга чейин'],['Хижра','620–624','Үңкүр жана жаңы шаар'],['Сыноо жылдары','624–629','Бадрдан Мутага чейин'],['Жеңиш жана кечирим','627–631','Мекке, Хунайн, Табук'],['Коштошуу','632','Акыркы ажы, акыркы күн'],['Ал кандай адам эле?','','Үйү, тамашасы, мурасы']];
+const tok=id=>(s.c[id]?.[0]||0)>=60;
+const tgo=g=>Y.items.filter(x=>x.g===g);
+function hub(){
+  if(!Y){$('ty').textContent=yerr?'Тарых жүктөлгөн жок. Баракты жаңылап көр.':'Тарых жүктөлүүдө…';return}
+  $('tg').innerHTML=Object.keys(TG).map(g=>`<button data-g="${g}" aria-pressed="${g===tg}">${TG[g][0]} <span class="num">${tgo(g).filter(x=>tok(x.id)).length}/${tgo(g).length}</span></button>`).join('');
+  const F=tg==='f'&&Y.fam.find(f=>f.k===fs),a=F?tgo('f').filter(x=>x.sec===fs):tgo(tg),nx=a.find(x=>!tok(x.id));
+  $('ty').innerHTML=`${F?`<div class="pick sub" role="group" aria-label="Үй-бүлө">${Y.fam.map(f=>`<button data-f="${f.k}" aria-pressed="${f.k===fs}">${f.t}</button>`).join('')}</div>`:''}<div class="lev"><div><h3>${F?F.t:TG[tg][0]}</h3><span class="soft">${F?F.d:TG[tg][1]}</span></div>${F?`${tbl(['t',F.h,F.r])}<p class="soft">${fmt(F.n)}</p><h4 class="bh">Баяндары</h4>`:''}${a.map((x,i)=>`${x.pt!=null&&a[i-1]?.pt!==x.pt?`<div class="era"><span class="num">${TP[x.pt][1]}</span><h4>${TP[x.pt][0]}</h4><span class="soft">${TP[x.pt][2]}</span></div>`:''}<div class="les${tok(x.id)?' ok':''}"><b>${i+1}</b><div>${fmt(x.t)}<small>${fmt(x.g2)}</small></div><span class="num">${score(x.id)}</span><span></span><button data-l="${x.id}"${x===nx?' class="go"':''}>${s.c[x.id]?'Кайра окуу':'Окуу'}</button></div>`).join('')}</div>`}
+$('tg').onclick=e=>{const b=e.target.closest('[data-g]');if(b){tg=b.dataset.g;hub();document.querySelector(`#tg [data-g="${tg}"]`).focus({preventScroll:true})}};
+$('ty').onclick=e=>{const f=e.target.closest('[data-f]');if(f){fs=f.dataset.f;hub();document.querySelector(`#ty [data-f="${fs}"]`).focus({preventScroll:true});return}const b=e.target.closest('[data-l]');if(b)tlesson(b.dataset.l)};
+function tlesson(id){const x=Y?.items.find(i=>i.id===id);if(!x)return;tg=x.g;if(x.sec)fs=x.sec;
+  ses={kind:'kurs',id,tar:x,items:[...x.st.map(b=>({t:'s',x:b})),...x.q.map(q=>({t:'q',p:q[0],ok:q[1],o:shuf([q[1],...q[2]]),e:q[3]}))],i:0,ok:0,tot:x.q.length,title:x.t};open1()}
+function tend(){const z=ses,x=z.tar,p=Math.round(100*z.ok/z.tot),a=tgo(x.g),nx=a[a.indexOf(x)+1];
+  if(!s.c[x.id]||p>=s.c[x.id][0]){s.c[x.id]=[p,Date.now()];save()}
+  $('scount').textContent='Бүттү';$('sbar').style.width='100%';
+  $('stage').innerHTML=`<div class="card"><div class="pct" style="color:var(--ok)">${p}%</div><h2 style="margin-top:12px">${p===100?'Баарын туура таптың':p>=60?'Жакшы, окуя эсиңде калды':'Дагы бир окуп чыксаң, эсиңде калат'}</h2><p style="margin:0 auto">Биринчи аракетте ${z.tot} суроонун ${z.ok} туура.</p></div>${nx?hook('Кийинкиси',{t:nx.t,g:nx.g2},`<button class="go" data-ka="lesson" data-id="${nx.id}">Окуу</button>`):'<div class="tale"><div><h4>Бул бөлүм бүттү</h4><p>Тизмеге кайтып, башка бөлүмдү танда.</p></div></div>'}<div class="row foot"><button data-ka="home">Тизмеге кайтуу</button><button data-ka="lesson" data-id="${x.id}">Кайра окуу</button></div>`;focus()}
+fetch('tarikh.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{Y=x;for(const k in x.verses)VS[k]??=x.verses[k];if(!ses)draw()}).catch(()=>{yerr=true;if(!ses)draw()});
+
+// ——— Маалымдама: 40 парз, 40 хадис, 99 ат ———
+let R=null,rerr=false,mg='farz';
+const MG={farz:['40 парз','Муфтияттын тизмеси, ханафий мазхабы боюнча. «Кырк» — үйрөнүүгө ыңгайлуу эсеп: Куранда же хадисте так ушул сан берилбейт, парздар мындан көп.'],hadis:['40 хадис','Имам Нававинин жыйнагы. Аты «Кырк», бирок ичинде 42 хадис бар. Кызыл сап — жаттоого ылайыктуу өзөгү. Кыргызчасын Claude которду, узун хадистер кыскартылды: толугу арабча текстте.'],names:['99 ат','«Аллахтын токсон тогуз аты бар, ким аларды (билип, санап) тутса, бейишке кирет» (Бухари 2736). Бул сөз сахих. Ал эми аттардын ушул тизмеси Тирмизи 3507де, анын санадын көп аалымдар алсыз дешет. Көбү Курандын өзүндө бар: аяты көрсөтүлдү.']};
+const vr=k=>{const[a,b]=k.split(':');return`<a href="https://quran.com/${+a}/${+b}">${k}</a>`};
+function refs(){
+  if(!R){$('my').textContent=rerr?'Маалымдама жүктөлгөн жок. Баракты жаңылап көр.':'Жүктөлүүдө…';return}
+  $('mg').innerHTML=Object.keys(MG).map(g=>`<button data-g="${g}" aria-pressed="${g===mg}">${MG[g][0]}</button>`).join('');$('mn').textContent=MG[mg][1];
+  const q=bare($('mq').value.trim()),num=/^\d+$/.test(q),hit=(n,...t)=>!q||(num?+q===n:bare(t.join(' ')).includes(q));let h='',n=0;
+  if(mg==='farz')for(const f of R.farz){const a=f[2].map(x=>[++n,x]).filter(x=>hit(x[0],x[1],f[0],f[1]));
+    if(a.length)h+=`<div class="fz"><h3>${esc(f[0])}</h3><span class="soft">${esc(f[1])}</span><ol>${a.map(x=>`<li value="${x[0]}">${esc(x[1])}</li>`).join('')}</ol><p class="soft">${esc(f[3])}</p></div>`}
+  else if(mg==='hadis')h=R.hadis.map((x,i)=>!hit(i+1,...x)?'':`<details class="hd"><summary><span class="num">${i+1}</span><span>${esc(x[0])}</span></summary><div><span class="ar key" lang="ar">${esc(x[1])}</span><p>${esc(x[2])}</p>${x[4]?`<p class="plan">${fmt(x[4])}</p>`:''}<p class="soft">${esc(x[3])}</p><details class="in"><summary>Арабча толук тексти</summary><span class="ar full" lang="ar">${esc(x[5])}</span></details></div></details>`).join('');
+  else{h=R.names.map((x,i)=>!hit(i+1,...x.slice(0,3))?'':`<div><span class="ar" lang="ar">${esc(x[0])}</span><b>${i+1}. ${esc(x[1])}</b>${esc(x[2])}<small>${x[3]?(x[4]?'Маанилеш аят: ':'Куран ')+vr(x[3]):'Хадистеги тизмеден'}</small></div>`).join('');if(h)h=`<div class="nm">${h}</div>`}
+  $('my').innerHTML=h||'<p style="margin-top:18px">Эч нерсе табылган жок.</p>'}
+$('mg').onclick=e=>{const b=e.target.closest('[data-g]');if(b){mg=b.dataset.g;$('mq').value='';refs();document.querySelector(`#mg [data-g="${mg}"]`).focus({preventScroll:true})}};
+$('mq').oninput=refs;
+fetch('maalym.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>{R=x;if(!ses)draw()}).catch(()=>{rerr=true;if(!ses)draw()});
+
+// ——— Сөздөр ———
+const bare=t=>t.toLowerCase().replace(/[\u064B-\u0655\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا');
+const status=w=>{const v=s.w[w.id];return!v?'Жаңы':v[0]>=4?'Бекем':`Деңгээл ${v[0]}`};
+function list(){const q=bare($('q').value.trim()),f=$('flt').value;
+  const a=W.filter(w=>(!q||bare([w.ar,w.ky,w.tr,w.root,w.en.join(' '),...w.f.map(x=>x[0])].join(' ')).includes(q))&&(!f||(f==='new'?!known(w):f==='known'?known(w):s.w[w.id]?.[3]>0)));
+  $('tb').innerHTML=a.slice(0,shown).map(w=>`<tr><td class="hide num soft">${W.indexOf(w)+1}</td><td class="ar" lang="ar">${esc(w.ar)}</td><td>${esc(w.ky)}<br><span class="soft">${esc(w.tr)} · ${status(w)}</span></td><td class="hide num">${w.n}</td><td><button data-id="${w.id}" aria-label="Карточканы ачуу: ${esc(w.tr)}">Ачуу</button></td></tr>`).join('')||'<tr><td colspan="5">Мындай сөз табылган жок.</td></tr>';
+  $('more').hidden=a.length<=shown}
+$('q').oninput=$('flt').onchange=()=>{shown=60;list()};$('more').onclick=()=>{shown+=100;list()};
+$('tb').onclick=e=>{const b=e.target.closest('button');if(!b)return;const tr=b.closest('tr'),n=tr.nextElementSibling;
+  if(n?.dataset.x){n.remove();b.textContent='Ачуу';return}
+  const w=B[b.dataset.id];b.textContent='Жабуу';tr.insertAdjacentHTML('afterend',`<tr data-x="1"><td colspan="5" style="text-align:center">${info(w)}<p style="margin:12px 0 0"><button data-t="${w.id}">${known(w)?'Жаңы сөздөргө кайтаруу':'Билем деп белгилөө'}</button></p></td></tr>`);
+  tr.nextElementSibling.querySelector('[data-t]').onclick=ev=>{ev.stopPropagation();
+    if(known(w)){s.w[w.id]=undefined;delete s.w[w.id];s.gone={...(s.gone||{}),[w.id]:Date.now()}}else mark(w,4);save();list();head()}};
+addEventListener('claude:export',e=>e.detail.setRows('#list',W.map((w,i)=>({'№':i+1,'Сөз':w.ar,'Окулушу':w.tr,'Мааниси':w.ky,'Куранда':w.n,'Абалы':status(w),'Аят':w.k,'Котормо':w.t}))));
+
+const G=[[['وَ','жана'],['فَ','анан, ошондуктан'],['بِـ','менен, -га'],['لِـ','үчүн, -га'],['لَـ','албетте (бекемдөө)'],['كَـ','сыяктуу'],['الـ','белгилүү нерсе (артикль)'],['سَـ','жакында … болот'],['أَ','… -бы? (суроо)'],['يَا','эй!']],
+[['ـهُ','анын, аны (эркек)'],['ـهَا','анын, аны (аял)'],['ـهُمْ','алардын, аларды'],['ـكَ','сенин, сени'],['ـكُمْ','силердин, силерди'],['ـي','менин'],['ـنِي','мени'],['ـنَا','биздин, бизди; биз (өткөн чак)'],['ـتُ','мен (өткөн чак)'],['ـتُمْ','силер (өткөн чак)'],['ـُوا','алар (өткөн чак)'],['ـُونَ / ـِينَ','-лар (көптүк)'],['ـَات','-лар (аял жынысы)']],
+[['يَـ','ал, алар'],['تَـ','сен, силер; ал (аял)'],['أَ','мен'],['نَـ','биз']]];
+G.forEach((g,i)=>$('g'+(i+1)).innerHTML=g.map(x=>`<div><span class="ar" lang="ar">${x[0]}</span><span>${x[1]}</span></div>`).join(''));
+
+function stats(){
+  const k=W.filter(known),row=(l,v,c='')=>`<div><span>${l}</span><span class="bar ${c}"><i style="width:${100*v/TOTAL}%"></i></span><b class="num">${pc(v)}</b></div>`;
+  $('cov').innerHTML=row('Сен азыр',sum(k),'me')+[100,300,500,600,700].map(n=>row(n+' сөз',sum(W.slice(0,n)))).join('');
+  const ds=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);const v=s.d[day(d)]||[0,0];return[['Жк','Дш','Шш','Ша','Бш','Жм','Иш'][d.getDay()],v[0]+v[1]]}),m=Math.max(1,...ds.map(x=>x[1]));
+  $('week').innerHTML=ds.map(x=>`<div><span class="num">${x[1]||''}</span><i style="height:${x[1]/m*75}%"></i><span>${x[0]}</span></div>`).join('');
+  let n=0;const act=i=>{const v=s.d[plus(-i)];return v&&v[0]+v[1]>0};for(let i=act(0)?0:1;act(i);i++)n++;
+  $('stat').textContent=`Үзгүлтүксүз: ${n} күн. Үйрөнгөн: ${k.length} сөз, бекем: ${k.filter(w=>s.w[w.id][0]>=4).length}.`}
+$('reset').onclick=()=>{$('rs').hidden=false};$('resetN').onclick=()=>{$('rs').hidden=true};
+$('resetY').onclick=()=>{s={...blank(),per:s.per,goal:s.goal,set:Date.now(),reset:Date.now()};save();$('rs').hidden=true;draw()};
+
+const VIEWS=['bugun','kurs','tarikh','maalym','sozdor','mucholor','natyija','bulaktar'];
+function draw(){
+  if(!W.length)return;head();
+  for(const x of document.querySelectorAll('main>section'))x.hidden=x.id!=='v-'+view;
+  for(const a of document.querySelectorAll('nav a'))a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+  ({bugun:today,kurs:levels,tarikh:hub,maalym:refs,sozdor:list,natyija:stats})[view]?.()}
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'bugun';if(ses){ses=null;document.querySelector('header').hidden=false}draw()}
+addEventListener('hashchange',route);
+document.querySelector('nav').onclick=e=>{if(e.target.hash==='#'+view&&ses)route()};
+fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{W=a;for(const w of W)B[w.id]=w;route();connect()}).catch(()=>{$('loadMsg').textContent='Сөздөр жүктөлгөн жок. Баракты жаңылап көр.'});
+}
+</script></body></html>
