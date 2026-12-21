@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Статистика · nurislam</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6fbfa,#0b2226);--card:light-dark(#fff,#10313a);--ink:light-dark(#0b2b30,#eaf6f5);--soft:light-dark(#4d676b,#a3c2c3);--line:light-dark(#cfe0e0,#1d4a50);--bar:light-dark(#0d7480,#3fb3bf)}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.in{max-width:1080px;margin:auto;padding:24px max(4vw,16px) 48px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:17px;margin:0 0 4px}p{margin:0 0 12px}.soft{color:var(--soft);font-size:14px}
+button{font:inherit;cursor:pointer;min-height:40px;padding:6px 16px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+button[aria-pressed=true]{background:var(--bar);border-color:var(--bar);color:#fff}
+.top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 20px}.top .sp{flex:1}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.tile,.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile b{display:block;font-size:30px;line-height:1.1}.tile span{font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.days{display:flex;align-items:flex-end;gap:2px;height:140px;margin-top:10px}
+.days i{flex:1;background:var(--bar);border-radius:2px 2px 0 0;min-height:1px;position:relative}
+.days i[data-z]{background:var(--line)}
+.rows{list-style:none;padding:0;margin:8px 0 0}.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin-bottom:8px;font-size:14px}
+.rows .tr{grid-column:1/-1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.rows .tr i{display:block;height:100%;background:var(--bar)}
+.err{color:#c0392b}
+</style>
+</head>
+<body>
+<div class="in">
+<h1>Статистика сайта</h1>
+<p class="soft">nurislam.web.app · анонимно, без cookies. Видит только владелец.</p>
+<div id="app"><p class="soft">Загрузка…</p></div>
+</div>
+<script type="module">
+const FV='https://www.gstatic.com/firebasejs/11.10.0/';
+const FB={apiKey:'AIzaSyAz2UKRU5fPqgqwGGs1ixPl3e6Vc4p4W_k',authDomain:'nurzhigit-portfolio.firebaseapp.com',projectId:'nurzhigit-portfolio',appId:'1:312437537857:web:7adb81052262fca938dac0'};
+const[{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(FV+'firebase-'+n+'.js')));
+const app=initializeApp(FB),auth=A.getAuth(app),db=F.getFirestore(app);
+const $=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const OWNER='nurislam:owner',isOwnerBrowser=()=>localStorage.getItem(OWNER)==='1';
+// Открыть эту страницу = браузер владельца больше не считается
+localStorage.setItem(OWNER,'1');
+
+const TABS={bugun:'Бүгүн (главная)',kurs:'Арабча курс',tarikh:'Тарых',maalym:'Маалымдама',sozdor:'Сөздөр',mucholor:'Мүчөлөр',natyija:'Жыйынтык',bulaktar:'Булактар'};
+const DEV={mobile:'Телефон',tablet:'Планшет',desktop:'Компьютер'};
+const DONE={word:'Выучено слов',lesson:'Пройдено уроков курса',story:'Пройдено рассказов «Тарых»'};
+const dayKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmt=new Intl.DateTimeFormat('ru',{day:'numeric',month:'short'});
+let days=30;
+
+function count(items,key,names={}){const m=new Map();for(const x of items){const k=key(x);if(k)m.set(k,(m.get(k)||0)+1)}
+  return[...m].map(([k,v])=>({label:names[k]||k,value:v})).sort((a,b)=>b.value-a.value)}
+const rows=(list,total)=>{if(!list.length)return'<p class="soft">Пока нет данных</p>';const max=total||Math.max(...list.map(x=>x.value));
+  return'<ul class="rows">'+list.map(x=>`<li><span>${esc(x.label)}</span><b>${x.value}${total?` · ${Math.round(100*x.value/total)}%`:''}</b><span class="tr"><i style="width:${Math.round(100*x.value/max)}%"></i></span></li>`).join('')+'</ul>'};
+const panel=(t,hint,body)=>`<section class="panel"><h2>${t}</h2>${hint?`<p class="soft">${hint}</p>`:''}${body}</section>`;
+
+function report(ev){
+  const pv=ev.filter(e=>e.type==='pageview'),visits=new Set(pv.map(e=>e.session)),visitors=new Set(pv.map(e=>e.visitor));
+  const ret=new Set(pv.filter(e=>e.newVisitor===false).map(e=>e.visitor)),logins=new Set(ev.filter(e=>e.type==='login').map(e=>e.visitor));
+  const learners=new Set(ev.filter(e=>e.type==='done').map(e=>e.visitor));
+  const words=ev.filter(e=>e.type==='done'&&e.target==='word').reduce((t,e)=>t+(e.n||1),0);
+  const per=new Map(),t=new Date();
+  for(let i=days-1;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-i);per.set(dayKey(d),{d,v:0})}
+  for(const e of pv){const p=per.get(dayKey(e.at));if(p)p.v++}
+  const pd=[...per.values()],mx=Math.max(1,...pd.map(x=>x.v));
+  const tabs=Object.entries(TABS).map(([k,label])=>({label,value:new Set(ev.filter(e=>e.type==='tab'&&e.target===k).map(e=>e.session)).size})).filter(x=>x.value).sort((a,b)=>b.value-a.value);
+  const done=Object.entries(DONE).map(([k,label])=>({label,value:ev.filter(e=>e.type==='done'&&e.target===k).reduce((s,e)=>s+(k==='word'?(e.n||1):1),0)})).filter(x=>x.value);
+  const tile=(n,l,h)=>`<div class="tile"><b>${n}</b><span>${l}${h?`<br>${h}`:''}</span></div>`;
+  return`<div class="tiles">${tile(visits.size,'Визиты','перезагрузка не считается')}${tile(visitors.size,'Посетители',`${ret.size} вернулись повторно`)}
+    ${tile(learners.size,'Учились','что-то прошли или выучили')}${tile(words,'Слов выучено','все посетители вместе')}${tile(logins.size,'Вошли через Google','')}</div>
+  <div class="grid">${panel(`Визиты по дням, ${days} дн.`,`${fmt.format(pd[0].d)} — ${fmt.format(pd.at(-1).d)}, максимум ${mx}`,
+     `<div class="days">${pd.map(x=>`<i ${x.v?'':'data-z'} style="height:${Math.max(1,Math.round(100*x.v/mx))}%" title="${fmt.format(x.d)}: ${x.v}"></i>`).join('')}</div>`)}
+   ${panel('Разделы','доля визитов, где открыли раздел',rows(tabs,visits.size))}
+   ${panel('Учёба','за период',rows(done))}
+   ${panel('Откуда пришли','utm_source или сайт-источник',rows(count(pv,e=>e.utm||e.referrer?.replace(/^(www|m|l|lm)\./,'')||'Прямой заход'),visits.size))}
+   ${panel('Устройство','',rows(count(pv,e=>e.device,DEV),visits.size))}
+   ${panel('Регион','по часовому поясу, примерно',rows(count(pv,e=>e.tz?.split('/').pop().replace(/_/g,' ')),visits.size))}</div>`}
+
+async function load(){
+  $.innerHTML=top()+'<p class="soft">Загрузка…</p>';
+  const since=new Date();since.setHours(0,0,0,0);since.setDate(since.getDate()-(days-1));
+  try{const q=F.query(F.collection(db,'nurislamAnalytics'),F.where('at','>=',F.Timestamp.fromDate(since)),F.orderBy('at'),F.limit(50000));
+    const ev=(await F.getDocs(q)).docs.map(d=>{const x=d.data();return{...x,at:x.at?.toDate?.()||new Date()}});
+    $.innerHTML=top()+(ev.length?report(ev):'<p class="soft">За этот период посещений пока нет.</p>')}
+  catch(e){$.innerHTML=top()+`<p class="err">${esc(e.code==='permission-denied'?'Нет доступа: войдите аккаунтом владельца.':e.message)}</p>`}}
+const top=()=>`<div class="top">${[7,30,90].map(d=>`<button data-d="${d}" aria-pressed="${d===days}">${d} дней</button>`).join('')}<button data-r>↻</button><span class="sp"></span>
+  <span class="soft">${esc(auth.currentUser?.email||'')} · этот браузер не учитывается</span><button data-out>Выйти</button></div>`;
+$.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d){days=+b.dataset.d;load()}else if('r'in b.dataset)load();else if('out'in b.dataset)A.signOut(auth);
+  else if('in'in b.dataset)A.signInWithPopup(auth,new A.GoogleAuthProvider()).catch(x=>{if(x.code==='auth/popup-blocked')A.signInWithRedirect(auth,new A.GoogleAuthProvider())})};
+A.onAuthStateChanged(auth,u=>{if(u)load();else $.innerHTML='<p>Войдите аккаунтом владельца, чтобы увидеть статистику.</p><button data-in>Войти через Google</button>'});
+</script>
+</body>
+</html>

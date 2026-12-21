@@ -148,7 +148,7 @@ function merge(a,b){
   o.c={};for(const x of[a,b])for(const k in x.c||{}){const v=x.c[k];if(v[1]>o.reset&&(!o.c[k]||v[0]>o.c[k][0]))o.c[k]=v}
   o.m={};for(const x of[a,b])for(const k in x.m||{}){const v=x.m[k];if(v[1]>o.reset&&(!o.m[k]||v[1]>o.m[k][1]))o.m[k]=v}
   return o}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}dirty=true;push()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}dirty=true;push();trackDone()}
 async function push(){
   if(!ref||saving||!dirty)return;saving=true;dirty=false;
   try{await ref.set(JSON.parse(JSON.stringify(s)));cloud='ok'}catch{cloud='err';dirty=true}
@@ -156,12 +156,12 @@ async function push(){
 function note(){$('save').textContent=cloud==='ok'?'Жыйынтык аккаунтуңда сакталат: телефондон да улантсаң болот.':cloud==='wait'?'':fa&&!fa.user?'Жыйынтык азырынча ушул браузерде гана сакталып турат. Google менен кирсең, аккаунтуңда сакталат.':'Жыйынтык азырынча ушул браузерде гана сакталып турат.'}
 // Сайт claude.ai'дан тышкары ачылса: Google аркылуу каалоо боюнча кирүү, жыйынтык Firestore'до (nurislam/{uid})
 const FB={apiKey:'AIzaSyAz2UKRU5fPqgqwGGs1ixPl3e6Vc4p4W_k',authDomain:'nurzhigit-portfolio.firebaseapp.com',projectId:'nurzhigit-portfolio',appId:'1:312437537857:web:7adb81052262fca938dac0'},FV='https://www.gstatic.com/firebasejs/11.10.0/';
-let fa=null;
+let fa=null,fbp=null;
+const fbLoad=()=>fbp||(fbp=Promise.all(['app','auth','firestore'].map(n=>import(FV+'firebase-'+n+'.js'))).then(([{initializeApp},A,F])=>{const app=initializeApp(FB);return{A,F,auth:A.getAuth(app),db:F.getFirestore(app)}}));
 async function fbConnect(){
   cloud='local';note();
   try{
-    const[{initializeApp},A,F]=await Promise.all(['app','auth','firestore'].map(n=>import(FV+'firebase-'+n+'.js')));
-    const app=initializeApp(FB),auth=A.getAuth(app),db=F.getFirestore(app),gp=()=>new A.GoogleAuthProvider();
+    const{A,F,auth,db}=await fbLoad(),gp=()=>new A.GoogleAuthProvider();
     fa={user:null,err:'',
       login:()=>{fa.err='';A.signInWithPopup(auth,gp()).catch(e=>{if(e.code==='auth/popup-blocked')return A.signInWithRedirect(auth,gp());if(e.code!=='auth/popup-closed-by-user'&&e.code!=='auth/cancelled-popup-request'){fa.err='Кирүү болбоду ('+e.code+')';acct()}})},
       logout:()=>A.signOut(auth)};
@@ -169,13 +169,49 @@ async function fbConnect(){
     A.onAuthStateChanged(auth,async u=>{
       fa.user=u;ref=null;
       if(!u){cloud='local';acct();return note()}
+      track('login');
       cloud='wait';acct();note();
       try{const d=F.doc(db,'nurislam',u.uid),snap=await F.getDoc(d);
         if(snap.exists())s=merge(s,JSON.parse(JSON.stringify(snap.data())));
-        ref={set:x=>F.setDoc(d,x)};save();if(!ses)draw()
+        ref={set:x=>F.setDoc(d,x)};lastC=null;lastW=null;save();if(!ses)draw()
       }catch{cloud='err';note()}
       acct()});
   }catch{fa=null;cloud='local';acct();note()}}
+// Аноним статистика (портфолиодогудай): cookie жок, кокус id localStorage'да, аймак убакыт алкагынан гана.
+// Эсептелбейт: claude.ai ичи, ээсинин браузери (stat.html ачканда белгиленет), боттор, локалдык иштеп чыгуу (?analytics=debug).
+const AK='nurislam:',trk=(()=>{
+  try{
+    const q=new URLSearchParams(location.search);if(q.get('analytics')==='debug')sessionStorage.setItem(AK+'debug','1');
+    const local=['localhost','127.0.0.1',''].includes(location.hostname)&&sessionStorage.getItem(AK+'debug')!=='1';
+    if(window.claude||navigator.webdriver||local||localStorage.getItem(AK+'owner')==='1')return null;
+    const id=(st,k)=>{let v=st.getItem(AK+k),n=!v;if(n)st.setItem(AK+k,v=crypto.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2));return[v,n]};
+    const[visitor,isNewV]=id(localStorage,'visitor'),[session,isNewS]=id(sessionStorage,'session');
+    return{visitor,isNewV,isNewS,seen:new Set(JSON.parse(sessionStorage.getItem(AK+'seen')||'[]'))};
+  }catch{return null}})();
+function track(type,extra={}){
+  if(!trk)return;
+  if((type==='tab'||type==='login')){const k=type+':'+(extra.target||'');if(trk.seen.has(k))return;trk.seen.add(k);try{sessionStorage.setItem(AK+'seen',JSON.stringify([...trk.seen]))}catch{}}
+  fbLoad().then(({F,db})=>F.addDoc(F.collection(db,'nurislamAnalytics'),{type,visitor:trk.visitor,session:trk.session,
+    ...Object.fromEntries(Object.entries(extra).filter(([,v])=>v!==undefined&&v!=='')),at:F.serverTimestamp()})).catch(()=>{})}
+function gtagInit(){
+  if(!trk||window.gtag)return;window.dataLayer=window.dataLayer||[];
+  const g=function(){dataLayer.push(arguments)};window.gtag=g;
+  g('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  g('js',new Date());g('config','G-7CTBN8MR13',{allow_google_signals:false,allow_ad_personalization_signals:false});
+  const sc=document.createElement('script');sc.async=true;sc.src='https://www.googletagmanager.com/gtag/js?id=G-7CTBN8MR13';document.head.append(sc)}
+if(trk){
+  gtagInit();
+  if(trk.isNewS){const cut=(x,n)=>String(x??'').slice(0,n),c=matchMedia('(pointer: coarse)').matches;
+    let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';if(ref===location.hostname)ref=''}catch{}
+    track('pageview',{newVisitor:trk.isNewV,referrer:cut(ref,100),utm:cut(new URLSearchParams(location.search).get('utm_source'),60),
+      device:c&&innerWidth<768?'mobile':c?'tablet':'desktop',tz:cut(Intl.DateTimeFormat().resolvedOptions().timeZone,60)})}
+}
+let lastC=Object.keys(s.c),lastW=Object.keys(s.w).length;
+function trackDone(){
+  if(!trk)return;const c=Object.keys(s.c),w=Object.keys(s.w).length;
+  if(lastC){const old=new Set(lastC);for(const k of c)if(!old.has(k))track('done',{target:/^t[a-z]\d/.test(k)?'story':'lesson'})}
+  if(lastW!==null&&lastC&&w>lastW)track('done',{target:'word',n:Math.min(w-lastW,1000)});
+  lastC=c;lastW=w}
 function acct(){
   const e=$('acct');if(!e)return;
   if(!fa){e.innerHTML='';return}
@@ -462,7 +498,7 @@ function draw(){
   for(const x of document.querySelectorAll('main>section'))x.hidden=x.id!=='v-'+view;
   for(const a of document.querySelectorAll('nav a'))a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   ({bugun:today,kurs:levels,tarikh:hub,maalym:refs,sozdor:list,natyija:stats})[view]?.()}
-function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'bugun';if(ses){ses=null;document.querySelector('header').hidden=false}draw()}
+function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'bugun';track('tab',{target:view});if(ses){ses=null;document.querySelector('header').hidden=false}draw()}
 addEventListener('hashchange',route);
 document.querySelector('nav').onclick=e=>{if(e.target.hash==='#'+view&&ses)route()};
 fetch('words.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{W=a;for(const w of W)B[w.id]=w;route();connect()}).catch(()=>{$('loadMsg').textContent='Сөздөр жүктөлгөн жок. Баракты жаңылап көр.'});
