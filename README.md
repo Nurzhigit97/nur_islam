@@ -14,7 +14,7 @@
 ## Булактар
 
 - Куран тексти жана сөз анализи: [Quranic Arabic Corpus](https://corpus.quran.com), [quran-morphology](https://github.com/mustafa0x/quran-morphology)
-- Кыргызча котормо: Шамсуддин Хакимов, [QuranEnc](https://quranenc.com/en/browse/kyrgyz_hakimov)
+- Кыргызча котормо: Абдулхалик Хакимов (Rowwad котормо борбору), [QuranEnc](https://quranenc.com/en/browse/kyrgyz_hakimov)
 - Хадистер: [sunnah.com](https://sunnah.com)
 
 Тексттерди аалым текшерген эмес. Ката тапсаңыз, билимдүү адамдан тактаңыз.
