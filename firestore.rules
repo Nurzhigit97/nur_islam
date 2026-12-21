@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// nurislam-kg: Куран сөздөрү (https://nurislam-kg.web.app)
+// nurislam-kg: Куран сөздөрү (https://nurislamkg.web.app)
 service cloud.firestore {
   match /databases/{database}/documents {
     function isOwner() {

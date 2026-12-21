@@ -1,11 +1,19 @@
 {
   "firestore": { "rules": "firestore.rules" },
-  "hosting": {
-    "public": "public",
-    "ignore": ["firebase.json", "**/.*"],
-    "headers": [
-      {"source": "**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
-      {"source": "/stat.html", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}
-    ]
-  }
+  "hosting": [
+    {
+      "site": "nurislamkg",
+      "public": "public",
+      "ignore": ["firebase.json", "**/.*"],
+      "headers": [
+        {"source": "**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+        {"source": "/stat.html", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]}
+      ]
+    },
+    {
+      "site": "nurislam-kg",
+      "public": "redirect",
+      "redirects": [{"source": "**", "destination": "https://nurislamkg.web.app", "type": 301}]
+    }
+  ]
 }
